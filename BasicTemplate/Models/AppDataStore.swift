@@ -21,8 +21,7 @@ import Observation
 @Observable
 final class AppDataStore {
     
-    /// Example value. Replace with your app's shared data.
-    var counter = 0
+    // Add your app's shared data here, for example `var cart: [Item] = []`.
     
     init() {}
 }

@@ -1095,7 +1095,7 @@ final class MyViewModel<ScreenId: ScreenIdentifiable>: ScreenViewModel {
 }
 ```
 
-`HomeViewModel` is the working example.
+`counter` is an illustration: add the properties your app needs to `AppDataStore`.
 
 #### 2. Observe changes
 

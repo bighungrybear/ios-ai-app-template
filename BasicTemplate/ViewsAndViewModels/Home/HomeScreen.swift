@@ -16,34 +16,12 @@ struct HomeScreen<ScreenId: ScreenIdentifiable>: ScreenView {
     @State private var viewModel: HomeViewModel<ScreenId>
     
     var body: some View {
-        List {
-            Section {
-                LabeledContent("Counter", value: "\(viewModel.counter)")
-                Button("Add one") {
-                    viewModel.increment()
-                }
-                Button("Reset", role: .destructive) {
-                    viewModel.reset()
-                }
-                .disabled(viewModel.counter == 0)
-            } header: {
-                Text("Shared data")
-            } footer: {
-                Text("Kept in AppDataStore while the app runs. Lost when the app quits.")
-            }
-            
-            Section {
-                Toggle("Has seen welcome", isOn: Binding(
-                    get: { viewModel.hasSeenWelcome },
-                    set: { viewModel.setHasSeenWelcome($0) }
-                ))
-            } header: {
-                Text("Saved setting")
-            } footer: {
-                Text("Saved with UserDefaultsService. Still set after you relaunch the app.")
-            }
-        }
-        .navigationTitle("Home")
+        // Replace this placeholder with your app's first screen.
+        Text("Template ready. To generate the sample app, see Examples/ in the repository.")
+            .multilineTextAlignment(.center)
+            .foregroundStyle(.secondary)
+            .padding()
+            .navigationTitle("Home")
     }
     
     init(viewModel: HomeViewModel<ScreenId>) {

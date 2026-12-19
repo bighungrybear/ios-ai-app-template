@@ -6,7 +6,7 @@
 //  SPDX-License-Identifier: Apache-2.0
 //
 
-// The root screen: an example of shared in-memory data and a saved setting.
+// The root screen: an empty starting point.
 
 import SwiftUI
 import Combine
@@ -25,45 +25,13 @@ final class HomeViewModel<ScreenId: ScreenIdentifiable>: ScreenViewModel {
     var eventSubject = PassthroughSubject<Event, Never>()
     var cancellables = Set<AnyCancellable>()
     
-    /// Mirrors the saved setting so the view updates when it changes.
-    private(set) var hasSeenWelcome: Bool
-    
-    // MARK: - Dependencies
-    
-    @ObservationIgnored
-    @InjectableProperty private var store: AppDataStore
-    
-    @ObservationIgnored
-    @InjectableProperty private var userDefaults: UserDefaultsServiceProtocol
+    // Get services and shared data here, for example:
+    // @ObservationIgnored
+    // @InjectableProperty private var store: AppDataStore
     
     // MARK: - Init
     
     init(screenId: ScreenId) {
         self.screenId = screenId
-        self.hasSeenWelcome = false
-        self.hasSeenWelcome = userDefaults.bool(forKey: .hasSeenWelcome)
-    }
-    
-    // MARK: - In-memory data (lost on quit)
-    
-    /// `AppDataStore` is `@Observable`, so the view updates when this changes.
-    var counter: Int {
-        store.counter
-    }
-    
-    func increment() {
-        store.counter += 1
-    }
-    
-    func reset() {
-        store.counter = 0
-    }
-    
-    // MARK: - Saved setting (survives relaunch)
-    
-    func setHasSeenWelcome(_ value: Bool) {
-        userDefaults.set(value, forKey: .hasSeenWelcome)
-        hasSeenWelcome = value
-        Logger.debug("hasSeenWelcome set to \(value)", privacy: .public)
     }
 }

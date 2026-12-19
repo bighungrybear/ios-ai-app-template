@@ -19,44 +19,6 @@ private func freshDefaults() -> UserDefaults {
 }
 
 @MainActor
-struct HomeViewModelTests {
-    
-    private typealias ScreenId = AppCoordinator.ScreenId
-    
-    @Test func incrementChangesTheSharedStore() {
-        let container = InjectableContainer.makePreview(defaults: freshDefaults())
-        InjectableContainer.withContainer(container) {
-            let viewModel = HomeViewModel<ScreenId>(screenId: .home)
-            
-            viewModel.increment()
-            viewModel.increment()
-            
-            #expect(viewModel.counter == 2)
-            #expect(container.resolve(AppDataStore.self).counter == 2)
-            
-            viewModel.reset()
-            #expect(viewModel.counter == 0)
-        }
-    }
-    
-    @Test func theSettingIsSavedAndReadBack() {
-        let defaults = freshDefaults()
-        let container = InjectableContainer.makePreview(defaults: defaults)
-        InjectableContainer.withContainer(container) {
-            let viewModel = HomeViewModel<ScreenId>(screenId: .home)
-            #expect(!viewModel.hasSeenWelcome)
-            
-            viewModel.setHasSeenWelcome(true)
-            
-            // A new view model (as after a relaunch) reads the saved value
-            let next = HomeViewModel<ScreenId>(screenId: .home)
-            #expect(next.hasSeenWelcome)
-            #expect(defaults.bool(forKey: UserDefaultKeys.hasSeenWelcome.rawValue))
-        }
-    }
-}
-
-@MainActor
 struct UserDefaultsServiceTests {
     
     @Test func valuesRoundTrip() {
@@ -71,15 +33,14 @@ struct UserDefaultsServiceTests {
 @MainActor
 struct FakeUserDefaultsServiceTests {
     
-    @Test func homeWorksWithTheFake() {
+    @Test func theContainerProvidesTheFake() {
         let container = InjectableContainer()
         container.store(FakeUserDefaultsService() as UserDefaultsServiceProtocol)
-        container.store(AppDataStore())
-        InjectableContainer.withContainer(container) {
-            let viewModel = HomeViewModel<AppCoordinator.ScreenId>(screenId: .home)
-            viewModel.setHasSeenWelcome(true)
-            #expect(HomeViewModel<AppCoordinator.ScreenId>(screenId: .home).hasSeenWelcome)
-        }
+        
+        let service = container.resolve(UserDefaultsServiceProtocol.self)
+        service.set(true, forKey: .hasSeenWelcome)
+        
+        #expect(container.resolve(UserDefaultsServiceProtocol.self).bool(forKey: .hasSeenWelcome))
     }
 }
 

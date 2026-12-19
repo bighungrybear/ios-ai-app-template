@@ -191,7 +191,7 @@ A flow with its own start and end (onboarding, sign in) can run in a child coord
 @ObservationIgnored
 @InjectableProperty private var userDefaults: UserDefaultsServiceProtocol
 
-// Shared in-memory data
+// Shared in-memory data (`counter` is an example; declare it in AppDataStore first)
 var counter: Int { store.counter }
 store.counter += 1
 

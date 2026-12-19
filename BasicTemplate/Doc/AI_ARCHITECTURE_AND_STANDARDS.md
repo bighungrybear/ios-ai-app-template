@@ -633,6 +633,7 @@ Per-configuration values (a server address, a client key) go in `Config/Debug.xc
 
 ```swift
 // Good — View observes through ViewModel computed property
+// (`counter` is an example; declare your own fields in AppDataStore)
 var counter: Int {
     store.counter
 }
@@ -706,8 +707,8 @@ Test targets: `Unit Tests/` (`BasicTemplateTests`, Swift Testing), `UI Tests/` (
 | Using `FactoryKit` / `@Injected` | Not in this project | Use `@InjectableProperty` |
 | `print()` for production logging | No categories, no filtering | Use `Logger` |
 | Storing ViewModel in AppModel | Lifecycle mismatch | Keep in ObservablePath stack |
-
 | Pushing a child coordinator with `navigate(to:)` | A NavigationStack inside another one is not supported | `presentFullCover(to:)` or `presentSheet(to:)` |
+
 ---
 
 ## 15. Checklists

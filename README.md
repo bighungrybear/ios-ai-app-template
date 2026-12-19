@@ -6,7 +6,7 @@ Use it to start a new app, or as a reference that an AI assistant copies from in
 
 ## What's included
 
-- **One Home screen** that shows the two kinds of app state below and how a screen is put together.
+- **One empty Home screen** (a View and a ViewModel) to replace with your first screen.
 - **Navigation:** an `AppCoordinator` that owns the navigation stack, sheets and full-screen covers. ViewModels send events and the coordinator navigates. A flow such as onboarding can have its own child coordinator, shown as a sheet or full-screen cover.
 - **Dependency injection:** `InjectableContainer` and `@InjectableProperty`. Everything is registered in one place (`registerAll()`), and previews and tests use their own container.
 - **Shared data:** `AppDataStore`, in-memory data that several screens read and change while the app runs.
@@ -24,7 +24,7 @@ Read this section before changing code, then [`AI_INTEGRATION_GUIDE.md`](BasicTe
 
 Paths are under `BasicTemplate/` unless they start with `Config/`.
 
-- **Screens:** one folder per screen in `ViewsAndViewModels/`, registered in `Coordinator/AppCoordinator.swift` (see [Adding a screen](#adding-a-screen)). `Home/` is the worked example.
+- **Screens:** one folder per screen in `ViewsAndViewModels/`, registered in `Coordinator/AppCoordinator.swift` (see [Adding a screen](#adding-a-screen)). `Home/` is the smallest example of the View and ViewModel pair.
 - **Navigation:** `Core/MVVM-C/` and `Coordinator/`. ViewModels send events; the coordinator navigates.
 - **Dependency injection:** `Core/Injection/`. Register in `AppRoot/InjectableContainer+Ext.swift` (`registerAll`). Previews and tests use `InjectableContainer.makePreview()` or `preparePreview()` from `AppRoot/InjectableContainer+Preview.swift`.
 - **Shared data:** `Models/AppDataStore.swift` holds in-memory data that several screens share. `Models/AppModel.swift` is only for app lifecycle (`isActive`, `lifecyclePublisher`).

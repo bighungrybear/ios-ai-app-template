@@ -41,7 +41,7 @@ What I need: <WHAT_YOU_NEED>
    | Models/AppModel.swift | App lifecycle events | Optional |
    | Core/Errors/AppError.swift | One error type for screens | Optional |
    | Core/State/LoadState.swift | Loading, loaded and failed states (needs AppError) | Optional |
-   | ViewsAndViewModels/Home/ | Example screen: copy its pattern for your first screen | Optional |
+   | ViewsAndViewModels/Home/ | Empty screen: copy its structure for your first screen | Optional |
    | Doc/ guides | Architecture rules for AI assistants | Optional |
    | Unit Tests/BasicTests.swift, ChildCoordinatorTests.swift | Examples of ViewModel, container and child coordinator tests | Optional |
 
@@ -54,8 +54,8 @@ What I need: <WHAT_YOU_NEED>
 4. Rename to this project's names: every "BasicTemplate" (module, folders, @testable import, comments),
    "com.example.basictemplate" (bundle IDs and the Logger subsystem fallback) becomes
    <BUNDLE_ID_PREFIX>.<app name in lowercase>, and "Basic Template" becomes this app's display name.
-   Rename the example settings key (hasSeenWelcome), example data (counter) and the Home screen to
-   what this app needs. Then search this project for BasicTemplate, basictemplate, "Basic Template",
+   Rename the placeholder settings key (hasSeenWelcome) and the Home screen to what this app needs,
+   and replace Home's placeholder text. Then search this project for BasicTemplate, basictemplate, "Basic Template",
    com.example, HomeScreen and hasSeenWelcome, and fix anything left.
 
 5. License: the template is Apache License 2.0. On every file you copy or adapt from it, keep its

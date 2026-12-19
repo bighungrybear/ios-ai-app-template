@@ -24,16 +24,12 @@ final class UITests: XCTestCase {
     }
 
     @MainActor
-    func testHomeShowsAndCounts() throws {
+    func testHomeShows() throws {
         // UI tests must launch the application that they test.
         let app = XCUIApplication()
         app.launch()
 
         XCTAssertTrue(app.navigationBars["Home"].waitForExistence(timeout: 5))
-        let reset = app.buttons["Reset"]
-        XCTAssertFalse(reset.isEnabled, "Reset is disabled while the counter is 0")
-        app.buttons["Add one"].tap()
-        XCTAssertTrue(reset.isEnabled, "Reset is enabled once the counter is above 0")
     }
 
     @MainActor

@@ -16,7 +16,7 @@ enum UserDefaultKeys: String, CaseIterable {
     
     // MARK: - App settings
     
-    /// Example setting: whether the user has seen the welcome message. Shown on Home.
+    /// Placeholder setting (an enum with a raw type needs at least one case). Rename or replace it.
     case hasSeenWelcome
     
     // MARK: - Debug flags
