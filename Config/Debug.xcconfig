@@ -1,0 +1,8 @@
+// Debug.xcconfig
+// Build settings for the Debug configuration of the BasicTemplate app target.
+//
+// Add per-configuration values here, for example a server address for the first
+// screen that loads data:
+//   API_BASE_URL = https:/$()/api.example.com
+// (xcconfig treats `//` as a comment, so write the scheme separator as `:/$()/`.)
+// Expose a value to the app with an Info.plist key: <key>APIBaseURL</key><string>$(API_BASE_URL)</string>

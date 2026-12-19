@@ -1,0 +1,6 @@
+# Xcode per-user state
+xcuserdata/
+.DS_Store
+
+# Local secrets (API keys and the like). Keep them out of git.
+Secrets.xcconfig
