@@ -6,9 +6,6 @@
 	objectVersion = 77;
 	objects = {
 
-/* Begin PBXBuildFile section */
-/* End PBXBuildFile section */
-
 /* Begin PBXContainerItemProxy section */
 		64B21E202F181E7F002C4946 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -28,8 +25,8 @@
 
 /* Begin PBXFileReference section */
 		64B21E122F181E7D002C4946 /* BasicTemplate.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BasicTemplate.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		64B21E1F2F181E7F002C4946 /* BasicTemplateTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "BasicTemplateTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
-		64B21E292F181E7F002C4946 /* BasicTemplateUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "BasicTemplateUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		64B21E1F2F181E7F002C4946 /* BasicTemplateTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BasicTemplateTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		64B21E292F181E7F002C4946 /* BasicTemplateUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BasicTemplateUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		64C0F0012F9A000100AA0001 /* Debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Debug.xcconfig; sourceTree = "<group>"; };
 		64C0F0022F9A000100AA0001 /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Release.xcconfig; sourceTree = "<group>"; };
 		64C0F0032F9A000100AA0001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -90,16 +87,6 @@
 			);
 			sourceTree = "<group>";
 		};
-		64C0F0042F9A000100AA0001 /* Config */ = {
-			isa = PBXGroup;
-			children = (
-				64C0F0012F9A000100AA0001 /* Debug.xcconfig */,
-				64C0F0022F9A000100AA0001 /* Release.xcconfig */,
-				64C0F0032F9A000100AA0001 /* Info.plist */,
-			);
-			path = Config;
-			sourceTree = "<group>";
-		};
 		64B21E132F181E7D002C4946 /* Products */ = {
 			isa = PBXGroup;
 			children = (
@@ -117,12 +104,22 @@
 			name = Frameworks;
 			sourceTree = "<group>";
 		};
+		64C0F0042F9A000100AA0001 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				64C0F0012F9A000100AA0001 /* Debug.xcconfig */,
+				64C0F0022F9A000100AA0001 /* Release.xcconfig */,
+				64C0F0032F9A000100AA0001 /* Info.plist */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
 		64B21E112F181E7D002C4946 /* BasicTemplate */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 64B21E332F181E7F002C4946 /* Build configuration list for PBXNativeTarget BasicTemplate */;
+			buildConfigurationList = 64B21E332F181E7F002C4946 /* Build configuration list for PBXNativeTarget "BasicTemplate" */;
 			buildPhases = (
 				64B21E0E2F181E7D002C4946 /* Sources */,
 				64B21E0F2F181E7D002C4946 /* Frameworks */,
@@ -158,7 +155,7 @@
 			fileSystemSynchronizedGroups = (
 				64B21E222F181E7F002C4946 /* Unit Tests */,
 			);
-			name = "BasicTemplateTests";
+			name = BasicTemplateTests;
 			packageProductDependencies = (
 			);
 			productName = BasicTemplateTests;
@@ -181,7 +178,7 @@
 			fileSystemSynchronizedGroups = (
 				64B21E2C2F181E7F002C4946 /* UI Tests */,
 			);
-			name = "BasicTemplateUITests";
+			name = BasicTemplateUITests;
 			packageProductDependencies = (
 			);
 			productName = BasicTemplateUITests;
@@ -211,7 +208,7 @@
 					};
 				};
 			};
-			buildConfigurationList = 64B21E0D2F181E7D002C4946 /* Build configuration list for PBXProject BasicTemplate */;
+			buildConfigurationList = 64B21E0D2F181E7D002C4946 /* Build configuration list for PBXProject "BasicTemplate" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -596,7 +593,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		64B21E0D2F181E7D002C4946 /* Build configuration list for PBXProject BasicTemplate */ = {
+		64B21E0D2F181E7D002C4946 /* Build configuration list for PBXProject "BasicTemplate" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				64B21E312F181E7F002C4946 /* Debug */,
@@ -605,7 +602,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		64B21E332F181E7F002C4946 /* Build configuration list for PBXNativeTarget BasicTemplate */ = {
+		64B21E332F181E7F002C4946 /* Build configuration list for PBXNativeTarget "BasicTemplate" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				64B21E342F181E7F002C4946 /* Debug */,
