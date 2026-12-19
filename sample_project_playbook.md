@@ -31,10 +31,10 @@ What I need: <WHAT_YOU_NEED>
 
    | Piece | What it is for | |
    |---|---|---|
-   | Core/MVVM-C/ | Screen and navigation protocols, navigation stack | Essential |
+   | Core/MVVM-C/ | Screen and navigation protocols, navigation stack, child coordinators | Essential |
    | Core/Injection/ | InjectableContainer and @InjectableProperty | Essential |
    | AppRoot/ (MainApp, InjectableContainer+Ext with registerAll, +Preview) | Startup and registration | Essential |
-   | Coordinator/ | AppCoordinator, CoordinatorView: the app's routes | Essential |
+   | Coordinator/ | AppCoordinator, CoordinatorView, ChildCoordinatorScreen: the app's routes and flows | Essential |
    | Utils/Logger.swift | Logging with privacy levels | Essential |
    | Services/UserDefaultsService.swift, UserDefaultKeys.swift | Saved settings | Essential if the app saves settings |
    | Models/AppDataStore.swift | In-memory data shared between screens | Optional |
@@ -43,7 +43,7 @@ What I need: <WHAT_YOU_NEED>
    | Core/State/LoadState.swift | Loading, loaded and failed states (needs AppError) | Optional |
    | ViewsAndViewModels/Home/ | Example screen: copy its pattern for your first screen | Optional |
    | Doc/ guides | Architecture rules for AI assistants | Optional |
-   | Unit Tests/BasicTests.swift | Examples of ViewModel and container tests | Optional |
+   | Unit Tests/BasicTests.swift, ChildCoordinatorTests.swift | Examples of ViewModel, container and child coordinator tests | Optional |
 
    If you leave a piece out, also leave out the code that refers to it (its registerAll() line, for example).
 

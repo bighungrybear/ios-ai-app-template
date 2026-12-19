@@ -180,6 +180,8 @@ coordinator.dismissSheet()
 coordinator.dismissFullCover()
 ```
 
+A flow with its own start and end (onboarding, sign in) can run in a child coordinator, presented as a sheet or full screen cover: see COORDINATOR_GUIDE.md, Child Coordinators.
+
 ## Shared Data (AppDataStore) and Settings
 
 ```swift

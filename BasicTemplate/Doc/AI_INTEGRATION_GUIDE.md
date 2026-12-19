@@ -42,6 +42,7 @@ All files live in `BasicTemplate/Doc/`. Use them in this order:
 |------|-----------------|
 | Create a new screen | This guide → AI_ARCHITECTURE_AND_STANDARDS → PROTOCOL_AND_INTEGRATION_GUIDE → QUICK_REFERENCE |
 | Add navigation between screens | COORDINATOR_GUIDE → PROTOCOL_AND_INTEGRATION_GUIDE |
+| Add a flow with its own start and end (onboarding, sign in) | COORDINATOR_GUIDE (Child Coordinators) → `Core/MVVM-C/ChildCoordinatorProtocol.swift` |
 | Add a new service | AI_ARCHITECTURE_AND_STANDARDS (§6, §10) → QUICK_REFERENCE (Service Template) |
 | Add networking, a database, sign-in or other larger features | AI_ARCHITECTURE_AND_STANDARDS (§9, §10): add a service in `Services/` behind a protocol |
 | Add shared app data | AI_ARCHITECTURE_AND_STANDARDS (§3, §11) → `Models/AppDataStore.swift` |

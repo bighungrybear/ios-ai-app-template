@@ -131,7 +131,15 @@ class ObservablePath<ScreenId: ScreenIdentifiable> {
         }
     }
     
-    var sheet: PresentationIdentifier?
+    var sheet: PresentationIdentifier? {
+        didSet {
+            // SwiftUI sets sheet to nil when the user swipes the sheet away.
+            // Release its view model too, so the screen (or a child coordinator's flow) does not stay in memory
+            if sheet == nil, sheetViewModel != nil {
+                sheetViewModel = nil
+            }
+        }
+    }
     var sheetViewModel: (any ScreenViewModel)? {
         didSet {
             sheet = if let screenId = sheetViewModel?.screenId {
@@ -142,7 +150,15 @@ class ObservablePath<ScreenId: ScreenIdentifiable> {
         }
     }
     
-    var fullCover: PresentationIdentifier?
+    var fullCover: PresentationIdentifier? {
+        didSet {
+            // SwiftUI sets fullCover to nil when a view inside it calls @Environment(\.dismiss).
+            // Release its view model too, so the screen (or a child coordinator's flow) does not stay in memory
+            if fullCover == nil, fullCoverViewModel != nil {
+                fullCoverViewModel = nil
+            }
+        }
+    }
     var fullCoverViewModel: (any ScreenViewModel)? {
         didSet {
             fullCover = if let screenId = fullCoverViewModel?.screenId {

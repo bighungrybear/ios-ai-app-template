@@ -137,6 +137,7 @@ This is a **template project**. Every new feature must follow existing patterns 
 - Factory methods create ViewModels and subscribe to their events
 - `buildView(viewModel:)` maps ViewModels to Views
 - All navigation goes through `CoordinatorProtocol` methods
+- A flow with its own start and end (onboarding, sign in) can have a child coordinator with its own `ScreenId`, presented as a sheet or full screen cover (see COORDINATOR_GUIDE.md, Child Coordinators)
 
 ### Services (`Services/`)
 
@@ -173,11 +174,14 @@ BasicTemplate/
 ├── Coordinator/                      # Navigation layer
 │   ├── AppCoordinator.swift          # ScreenId enum, factories, buildView
 │   ├── CoordinatorView.swift         # NavigationStack root wrapper
-│   └── CoordinatorEnvironment.swift  # @Environment(\.coordinator) key
+│   ├── CoordinatorEnvironment.swift  # @Environment(\.coordinator) key
+│   └── ChildCoordinatorScreen.swift  # Shows a child coordinator's flow
 │
 ├── Core/
 │   ├── MVVM-C/                       # Architecture protocols & infrastructure
 │   │   ├── CoordinatorProtocol.swift # Navigation interface + default impls
+│   │   ├── ChildCoordinatorProtocol.swift  # Coordinator that runs a flow for a parent
+│   │   ├── ChildCoordinatorViewModel.swift # The parent's ViewModel for a flow
 │   │   ├── ObservablePath.swift      # Navigation stack state
 │   │   ├── ScreenView.swift          # View protocol + .from() factory
 │   │   ├── ScreenViewModel.swift     # ViewModel protocol
@@ -543,7 +547,10 @@ Is it UI?
 │       └── Used by 2+ screens → consider ViewsAndViewModels/Shared/ or Components/
 │
 Is it navigation/routing?
-└── Yes → Coordinator/AppCoordinator.swift only
+├── Yes → Coordinator/AppCoordinator.swift
+└── A flow with its own start and end, shown as a sheet or full screen cover
+    → Coordinator/{Flow}Coordinator.swift (ChildCoordinatorProtocol)
+      + Register in the parent (4 places, see COORDINATOR_GUIDE.md)
 
 Is it business logic?
 ├── Used by 1 screen → ViewModel method
@@ -700,6 +707,7 @@ Test targets: `Unit Tests/` (`BasicTemplateTests`, Swift Testing), `UI Tests/` (
 | `print()` for production logging | No categories, no filtering | Use `Logger` |
 | Storing ViewModel in AppModel | Lifecycle mismatch | Keep in ObservablePath stack |
 
+| Pushing a child coordinator with `navigate(to:)` | A NavigationStack inside another one is not supported | `presentFullCover(to:)` or `presentSheet(to:)` |
 ---
 
 ## 15. Checklists

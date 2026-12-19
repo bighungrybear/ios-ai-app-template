@@ -67,6 +67,9 @@ import Combine
 ///       return viewModel
 ///   }
 ///
+/// A flow with its own start and end (onboarding, sign in) can run in a child coordinator instead.
+/// See Core/MVVM-C/ChildCoordinatorProtocol.swift
+///
 /// For a detailed guide, see Doc/COORDINATOR_GUIDE.md
 final class AppCoordinator: CoordinatorProtocol {
     

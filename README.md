@@ -7,7 +7,7 @@ Use it to start a new app, or as a reference that an AI assistant copies from in
 ## What's included
 
 - **One Home screen** that shows the two kinds of app state below and how a screen is put together.
-- **Navigation:** an `AppCoordinator` that owns the navigation stack, sheets and full-screen covers. ViewModels send events and the coordinator navigates.
+- **Navigation:** an `AppCoordinator` that owns the navigation stack, sheets and full-screen covers. ViewModels send events and the coordinator navigates. A flow such as onboarding can have its own child coordinator, shown as a sheet or full-screen cover.
 - **Dependency injection:** `InjectableContainer` and `@InjectableProperty`. Everything is registered in one place (`registerAll()`), and previews and tests use their own container.
 - **Shared data:** `AppDataStore`, in-memory data that several screens read and change while the app runs.
 - **Saved settings:** `UserDefaultsService` with typed keys, plus in-memory debug flags in debug builds.
@@ -52,7 +52,7 @@ The template is meant to be a reference, not something you fork. [`sample_projec
 ```
 BasicTemplate/
 ├── AppRoot/              App entry point, dependency registration (registerAll), preview container
-├── Coordinator/          AppCoordinator (the app's screens and routes), CoordinatorView
+├── Coordinator/          AppCoordinator (the app's screens and routes), CoordinatorView, ChildCoordinatorScreen
 ├── Core/
 │   ├── MVVM-C/           Screen, ViewModel and coordinator protocols, navigation stack
 │   ├── Injection/        InjectableContainer, @InjectableProperty
@@ -77,7 +77,7 @@ UI Tests/                 XCTest UI tests
 | [`sample_project_playbook.md`](sample_project_playbook.md) | Prompt for using this template from another project |
 | [`AI_INTEGRATION_GUIDE.md`](BasicTemplate/Doc/AI_INTEGRATION_GUIDE.md) | Starting point: rules, which guide to read for which task, prompts |
 | [`AI_ARCHITECTURE_AND_STANDARDS.md`](BasicTemplate/Doc/AI_ARCHITECTURE_AND_STANDARDS.md) | Architecture, folder rules, coding style, where new code goes, checklists |
-| [`COORDINATOR_GUIDE.md`](BasicTemplate/Doc/COORDINATOR_GUIDE.md) | How navigation works, adding screens and services, shared data |
+| [`COORDINATOR_GUIDE.md`](BasicTemplate/Doc/COORDINATOR_GUIDE.md) | How navigation works, adding screens, child coordinators and services, shared data |
 | [`PROTOCOL_AND_INTEGRATION_GUIDE.md`](BasicTemplate/Doc/PROTOCOL_AND_INTEGRATION_GUIDE.md) | The screen protocols and the four places a screen is registered |
 | [`QUICK_REFERENCE.md`](BasicTemplate/Doc/QUICK_REFERENCE.md) | Copy-paste templates for a ViewModel, view, service and navigation |
 
