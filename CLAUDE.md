@@ -34,10 +34,6 @@ A small SwiftUI app template: MVVM-C, a service locator (`InjectableContainer`),
 
 The project, app target, scheme and source folder are `BasicTemplate`; the test targets are `BasicTemplateTests` and `BasicTemplateUITests`. The bundle IDs are `com.example.basictemplate`, `com.example.basictemplate.tests` and `com.example.basictemplate.uitests`. `com.example` is a placeholder: change all three to your own reverse domain for each app (target > Signing & Capabilities, or `PRODUCT_BUNDLE_IDENTIFIER` in the project). `DEVELOPMENT_TEAM` is empty in the project, so pick your own team under Signing & Capabilities before running on a device. The name under the app icon is `INFOPLIST_KEY_CFBundleDisplayName` ("Basic Template").
 
-## Growing the app
-
-The full template has worked code for networking, caching, databases, sync, sign-in, deep links, tabs, onboarding, feature flags, analytics, a design system and test helpers, each written up as a pattern (`Patterns/<CODE>.md`, with the catalog in `Patterns/README.md`). When this app needs one, read that pattern in the full template and copy its files into the same folders here (`Core/<Area>/`, `Services/`, `Coordinator/`), keeping this template's names and rules.
-
 ## Build and test
 
 ```bash

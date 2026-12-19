@@ -558,7 +558,7 @@ Is it shared app data?
 Is it persistence?
 ├── User prefs → Services/UserDefaultsService.swift (+ UserDefaultKeys)
 ├── Debug flag → UserDefaultKeys.flagDefault
-└── More than settings (records, files, secrets) → add a service; see "Growing the app" in CLAUDE.md
+└── More than settings (records, files, secrets) → add a service in Services/ behind a protocol
 
 Is it infrastructure?
 └── Core/ (only if truly reusable across projects)

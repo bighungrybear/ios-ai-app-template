@@ -69,6 +69,21 @@ struct UserDefaultsServiceTests {
 }
 
 @MainActor
+struct FakeUserDefaultsServiceTests {
+    
+    @Test func homeWorksWithTheFake() {
+        let container = InjectableContainer()
+        container.store(FakeUserDefaultsService() as UserDefaultsServiceProtocol)
+        container.store(AppDataStore())
+        InjectableContainer.withContainer(container) {
+            let viewModel = HomeViewModel<AppCoordinator.ScreenId>(screenId: .home)
+            viewModel.setHasSeenWelcome(true)
+            #expect(HomeViewModel<AppCoordinator.ScreenId>(screenId: .home).hasSeenWelcome)
+        }
+    }
+}
+
+@MainActor
 struct ContainerTests {
     
     @Test func registerAllProvidesEverythingTheAppResolves() {
