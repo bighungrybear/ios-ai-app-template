@@ -14,7 +14,34 @@ Use it to start a new app, or as a reference that an AI assistant copies from in
 - **Errors and loading:** `AppError` (one error type for screens) and `LoadState` (idle, loading, loaded, failed).
 - **Logging:** `Logger` on top of OSLog, private by default.
 - **Tests:** Swift Testing unit tests and XCTest UI tests.
-- **Guides for AI assistants:** architecture rules and step-by-step guides in `BasicTemplate/Doc/`, and `CLAUDE.md`.
+- **Guides for AI assistants:** architecture rules and step-by-step guides in `BasicTemplate/Doc/`, starting from [For AI assistants](#for-ai-assistants) below.
+
+## For AI assistants
+
+Read this section before changing code, then [`AI_INTEGRATION_GUIDE.md`](BasicTemplate/Doc/AI_INTEGRATION_GUIDE.md) (how to add screens and services, and which doc to read for what) and [`AI_ARCHITECTURE_AND_STANDARDS.md`](BasicTemplate/Doc/AI_ARCHITECTURE_AND_STANDARDS.md) (architecture, conventions, logging, build configuration). Start from this template and add only what the app needs. To copy from it into another project, follow [`sample_project_playbook.md`](sample_project_playbook.md) instead.
+
+### Where things go
+
+Paths are under `BasicTemplate/` unless they start with `Config/`.
+
+- **Screens:** one folder per screen in `ViewsAndViewModels/`, registered in `Coordinator/AppCoordinator.swift` (see [Adding a screen](#adding-a-screen)). `Home/` is the worked example.
+- **Navigation:** `Core/MVVM-C/` and `Coordinator/`. ViewModels send events; the coordinator navigates.
+- **Dependency injection:** `Core/Injection/`. Register in `AppRoot/InjectableContainer+Ext.swift` (`registerAll`). Previews and tests use `InjectableContainer.makePreview()` or `preparePreview()` from `AppRoot/InjectableContainer+Preview.swift`.
+- **Shared data:** `Models/AppDataStore.swift` holds in-memory data that several screens share. `Models/AppModel.swift` is only for app lifecycle (`isActive`, `lifecyclePublisher`).
+- **Saved settings:** `Services/UserDefaultsService.swift`, with typed keys in `Services/UserDefaultKeys.swift`.
+- **Errors and loading:** convert errors with `AppError.map(_:)` (`Core/Errors/AppError.swift`). Screens that load data hold a `LoadState` (`Core/State/LoadState.swift`) and fill it with `LoadState.capture`.
+- **Logging:** `Utils/Logger.swift`.
+- **Build settings:** `Config/Debug.xcconfig` and `Config/Release.xcconfig`; `Config/Info.plist` exposes a value to the app.
+
+### Rules
+
+- Dependency injection is `InjectableContainer` and `@InjectableProperty`. Factory is forbidden; add no other DI library.
+- Add no third-party packages unless asked.
+- The app target defaults to main-actor isolation. Mark plain value types that cross actors `nonisolated`.
+- Views never navigate and never call services directly; they call their ViewModel.
+- Network calls, files and databases live in a service in `Services/` behind a protocol, never in a ViewModel.
+- Log through `Logger` with a privacy level (private by default); never `print`.
+- Keep `AppDataStore` small: data only one screen uses belongs in that screen's ViewModel.
 
 ## Requirements
 
@@ -73,7 +100,6 @@ UI Tests/                 XCTest UI tests
 
 | Document | What it is for |
 |----------|----------------|
-| [`CLAUDE.md`](CLAUDE.md) | Short rules and file map for AI assistants. Read first |
 | [`sample_project_playbook.md`](sample_project_playbook.md) | Prompt for using this template from another project |
 | [`AI_INTEGRATION_GUIDE.md`](BasicTemplate/Doc/AI_INTEGRATION_GUIDE.md) | Starting point: rules, which guide to read for which task, prompts |
 | [`AI_ARCHITECTURE_AND_STANDARDS.md`](BasicTemplate/Doc/AI_ARCHITECTURE_AND_STANDARDS.md) | Architecture, folder rules, coding style, where new code goes, checklists |

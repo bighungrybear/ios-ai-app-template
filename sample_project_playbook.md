@@ -24,7 +24,7 @@ Never modify anything in <TEMPLATE_PATH>.
 What I need: <WHAT_YOU_NEED>
 
 1. Read this project first: its name, folders, minimum iOS version, Swift language mode and concurrency
-   settings, and code style. Everything you add must match them. Then read CLAUDE.md and
+   settings, and code style. Everything you add must match them. Then read README.md and
    BasicTemplate/Doc/AI_ARCHITECTURE_AND_STANDARDS.md in the template.
 
 2. Copy only what this project needs. Template pieces (paths under BasicTemplate/):
