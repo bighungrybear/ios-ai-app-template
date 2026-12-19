@@ -2,7 +2,7 @@
 
 This template is a **reference**, not something to fork. You point an AI assistant at it from your own project, and it copies only the pieces your app needs and renames them to fit.
 
-## How to use
+## 1. How to use
 
 1. Open **your own project** in an AI coding assistant (Claude Code, Cursor, Copilot and the like) that can also read this template's folder.
 2. Copy the prompt below and replace the `<...>` placeholders.
@@ -15,7 +15,7 @@ This template is a **reference**, not something to fork. You point an AI assista
 | `<BUNDLE_ID_PREFIX>` | `com.yourcompany` |
 | `<WHAT_YOU_NEED>` | `navigation and DI, saved settings, a recipe list as the first screen` |
 
-## The prompt
+## 2. The prompt
 
 ```text
 Use the iOS template at <TEMPLATE_PATH> as a read-only reference for this project, <APP_NAME>.
@@ -70,6 +70,6 @@ What I need: <WHAT_YOU_NEED>
    copied, what you renamed, and which template pieces you skipped and why.
 ```
 
-## Adding a piece later
+## 3. Adding a piece later
 
 Run the same prompt with `<WHAT_YOU_NEED>` set to the one piece, for example `error handling and loading states for the recipe list`.

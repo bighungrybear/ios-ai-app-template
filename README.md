@@ -42,6 +42,7 @@ Paths are under `BasicTemplate/` unless they start with `Config/`.
 - Network calls, files and databases live in a service in `Services/` behind a protocol, never in a ViewModel.
 - Log through `Logger` with a privacy level (private by default); never `print`.
 - Keep `AppDataStore` small: data only one screen uses belongs in that screen's ViewModel.
+- Playbooks always use numbered sections and subsections (`## 1.`, `### 1.1`).
 
 ## Requirements
 
@@ -91,6 +92,7 @@ BasicTemplate/
 ├── ViewsAndViewModels/   One folder per screen (Home/)
 ├── Doc/                  Guides
 └── Misc/                 Assets
+Examples/                 Playbooks for example apps built from the template
 Config/                   Debug and Release build settings, Info.plist
 Unit Tests/               Swift Testing unit tests
 UI Tests/                 XCTest UI tests
@@ -101,6 +103,7 @@ UI Tests/                 XCTest UI tests
 | Document | What it is for |
 |----------|----------------|
 | [`sample_project_playbook.md`](sample_project_playbook.md) | Prompt for using this template from another project |
+| [`Examples/RecipeBox_playbook.md`](Examples/RecipeBox_playbook.md) | Spec an AI assistant follows to build the example recipe app |
 | [`AI_INTEGRATION_GUIDE.md`](BasicTemplate/Doc/AI_INTEGRATION_GUIDE.md) | Starting point: rules, which guide to read for which task, prompts |
 | [`AI_ARCHITECTURE_AND_STANDARDS.md`](BasicTemplate/Doc/AI_ARCHITECTURE_AND_STANDARDS.md) | Architecture, folder rules, coding style, where new code goes, checklists |
 | [`COORDINATOR_GUIDE.md`](BasicTemplate/Doc/COORDINATOR_GUIDE.md) | How navigation works, adding screens, child coordinators and services, shared data |
