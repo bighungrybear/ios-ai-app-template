@@ -7,7 +7,7 @@ A small SwiftUI app template: MVVM-C, a service locator (`InjectableContainer`),
 - `BasicTemplate/Doc/AI_INTEGRATION_GUIDE.md`: how to add screens and services, and which doc to read for what.
 - `BasicTemplate/Doc/AI_ARCHITECTURE_AND_STANDARDS.md`: architecture, conventions, logging, build configuration.
 
-To use this template as a reference from another project (copy only what it needs and rename), see `sample_project_playbook.md`.
+`README.md` is the overview for people. To use this template as a reference from another project (copy only what it needs and rename), see `sample_project_playbook.md`.
 
 ## Where things go
 
