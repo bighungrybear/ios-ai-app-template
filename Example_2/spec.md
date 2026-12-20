@@ -46,9 +46,13 @@ This file says **what** to build. [playbook.md](playbook.md) says how. Every req
 | 18 | Shadow Wrestling | 1–3 minutes | 8 | 10 | Move in a low stance without stopping, mixing level changes, fakes, shots and sprawls. | `AdU9T_YldUA` | wide | Cary Kolat |
 
 - **R2.3** An exercise's video is `https://www.youtube.com/watch?v=<Video ID>`. Its picture is `https://i.ytimg.com/vi/<Video ID>/hqdefault.jpg`, loaded when it is shown. Never store these pictures in the project: they belong to the video creators.
-- **R2.4** The pictures are 480 × 360. For a *tall* video, only the middle 9:16 strip is the video and the sides are a blurred copy. For a *wide* video, there may be black bars above and below the middle 16:9 area. Crop so that no blurred sides or black bars show.
+- **R2.4** The pictures are 480 × 360 and are larger than the video in them. Show only the video's part:
+  - *tall* video: the middle 9:16 strip, full height. The sides are a blurred copy.
+  - *wide* video: the middle 16:9 band, full width. Above and below it are black bars. Exercises 14 and 18 also have black bars at the sides, 60 px and 6 px wide on each side; cut those off too.
+
+  A frame may trim this part further to fill its shape. A blurred side or a black bar must never show.
 - **R2.5** While a picture loads, or when there is no internet, show a placeholder in the same space. The rest of the app works offline.
-- **R2.6** Cover images, the Home banner (`home-banner.jpeg`) and the app icon (`app-icon.png`) come from `Example_2/images/`. If `app-icon.png` is not there, leave the app icon empty and say so in the report.
+- **R2.6** The app's own images are in `Example_2/images/`: the six cover images named in R2.1, the Home banner `home-banner.jpeg` and the app icon `app-icon.png`. Add them to the app's asset catalog. They may be scaled down there, but the files in `Example_2/images/` stay unchanged. If `app-icon.png` is missing, build the app without an icon and say so in the final report.
 - **R2.7** Every exercise is done for three rounds. *Minutes* is an estimate for all three rounds with rest. A workout's or routine's minutes are the sum of its exercises.
 - **R2.8** Calories are an estimate: for each exercise, intensity × weight in kg × minutes ÷ 60, added up and then rounded to the nearest 5, with halves rounded up. The weight comes from the profile (section 12), or is 75 kg if none is set. At 75 kg, Mat Basics is 95 kcal, Pass and Defend is 170 kcal and Fight Pace is 235 kcal. The intensity is never shown.
 - **R2.9** Minutes and calories are shown as "15 min" and "95 kcal".
@@ -74,7 +78,7 @@ This file says **what** to build. [playbook.md](playbook.md) says how. Every req
 ## 6. Workout screen
 
 - **R6.1** Shows the cover image, name, level, summary, minutes, calories, favorite star, "3 rounds" and the exercises in order, each with its picture, name, amount and minutes. Tapping an exercise opens its exercise screen.
-- **R6.2** A "Finish workout" button saves the workout to the log with the current date and time, then says it was saved. It can be used again: every tap on it is one finished workout, but a quick double tap counts once.
+- **R6.2** A "Finish workout" button adds one entry to the log (section 9) with the current date and time. It then shows "Saved to your log" near the button, and VoiceOver reads it. The button stays available, and each later tap adds another entry. A tap less than 1 second after the last counted tap is ignored, so a double tap adds one entry. Routines (R6.3) work the same way.
 - **R6.3** The same screen shows the user's own routines. A routine has no cover image, level, summary or favorite star, so it uses its first exercise's picture and leaves out the rest.
 
 ## 7. Exercise screen
@@ -116,7 +120,10 @@ This file says **what** to build. [playbook.md](playbook.md) says how. Every req
 
 ## 12. Profile
 
-- **R12.1** Shows the name, or "Your profile" if none is set, a circle with the name's first letter or a person symbol, and three numbers: weight, workouts finished and total minutes trained. The last two come from the whole log.
+- **R12.1** At the top, Profile shows:
+  - the profile's name, or "Your profile" when no name is set;
+  - a circle with the name's first letter in upper case, or a person symbol when no name is set;
+  - three numbers: the weight, in the unit of R12.3, or "–" when none is set; the number of workouts finished; and the total minutes trained, shown as in R2.9. The last two count every entry in the log, not only the month shown, each with the minutes it kept (R9.5).
 - **R12.2** Below it, two rows: Edit profile and Favorites.
 - **R12.3** Edit profile has a name (up to 40 characters) and a weight. Both are optional. The weight is entered and shown in kg or lb, following the device's measurement setting, and must be 30 to 250 kg. Save is not available while the weight is not valid.
 - **R12.4** Saving goes back to Profile. Calories change everywhere except in the log (R9.5).
@@ -130,7 +137,7 @@ This file says **what** to build. [playbook.md](playbook.md) says how. Every req
 
 ## 14. Look
 
-- **R14.1** The design is this Figma kit: <https://www.figma.com/design/yRyyHIGEZJLpEqk28sz2AQ/>. Use only these frames. They are the guide for layout, spacing, shapes and color:
+- **R14.1** The look comes from this Figma kit: <https://www.figma.com/design/yRyyHIGEZJLpEqk28sz2AQ/>. Follow only the frames below and ignore the kit's other frames. Each frame shows its screen's layout, spacing, shapes and where each color goes. The color values are in R14.3, and R14.2 decides when the spec and a frame disagree.
 
 | Screen | Frame | Node ID |
 |---|---|---|
@@ -149,7 +156,7 @@ This file says **what** to build. [playbook.md](playbook.md) says how. Every req
 
 - **R14.2** If this spec and the kit disagree, the spec decides what is on a screen and how it behaves, and the kit decides how it looks. Leave out kit elements this spec does not mention, such as notifications, nutrition, articles, charts, the profile photo and videos that play in the app.
 - **R14.3** Colors: background `#232323`, purple `#896CFE`, light purple `#B3A0FF`, lime `#E2F163`, white `#FFFFFF`.
-- **R14.4** Icons and text on purple and light purple are white, as in the kit. The selected tab must still be easy to tell from the others.
+- **R14.4** Icons and text on purple and light purple are white, as in the kit, including the tab bar and the light purple bands. This is a deliberate design choice: keep them white even though white on light purple has low contrast, and do not switch to dark text or a darker background to raise it. The selected tab must still be easy to tell from the others.
 - **R14.5** Use the system font, with the kit's sizes and weights as a guide. Text grows with the device's text size setting, and no text is cut off at the largest non-accessibility size.
 - **R14.6** Do not put the kit's photos, icons or logo in the project. Use SF Symbols for icons.
 - **R14.7** The Routines tab has no frame of its own. Use the card style of the Workouts frame.
