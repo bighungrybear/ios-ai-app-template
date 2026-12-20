@@ -18,7 +18,7 @@ Use it to start a new app, or as a reference that an AI assistant copies from in
 
 ## For AI assistants
 
-Read this section before changing code, then [`AI_INTEGRATION_GUIDE.md`](BasicTemplate/Doc/AI_INTEGRATION_GUIDE.md) (how to add screens and services, and which doc to read for what) and [`AI_ARCHITECTURE_AND_STANDARDS.md`](BasicTemplate/Doc/AI_ARCHITECTURE_AND_STANDARDS.md) (architecture, conventions, logging, build configuration). Start from this template and add only what the app needs. To copy from it into another project, follow [`sample_project_playbook.md`](sample_project_playbook.md) instead.
+Read this section before changing code, then [`AI_INTEGRATION_GUIDE.md`](BasicTemplate/Doc/AI_INTEGRATION_GUIDE.md) (how to add screens and services, and which doc to read for what) and [`AI_ARCHITECTURE_AND_STANDARDS.md`](BasicTemplate/Doc/AI_ARCHITECTURE_AND_STANDARDS.md) (architecture, conventions, logging, build configuration). Start from this template and add only what the app needs. To build an app from a spec, follow the playbook the user gives you, usually one based on [`sample_project_playbook.md`](sample_project_playbook.md).
 
 ### Where things go
 
@@ -69,11 +69,42 @@ xcodebuild -project BasicTemplate.xcodeproj -scheme BasicTemplate -destination '
 
 Use any simulator you have installed in place of iPhone 17 Pro. UI tests run more reliably with parallel testing off.
 
-To rename the app itself, change the project, target, scheme and source folder names from `BasicTemplate` to yours, along with the bundle IDs, the display name (`INFOPLIST_KEY_CFBundleDisplayName`) and `@testable import BasicTemplate` in the tests. Or ask an AI assistant to do it, using the prompt in [`sample_project_playbook.md`](sample_project_playbook.md).
+To rename the app itself, change the project, target, scheme and source folder names from `BasicTemplate` to yours, along with the bundle IDs, the display name (`INFOPLIST_KEY_CFBundleDisplayName`) and `@testable import BasicTemplate` in the tests. Or have an AI assistant do it by following section 4 of [`sample_project_playbook.md`](sample_project_playbook.md).
 
 ## Using it from another project
 
-The template is meant to be a reference, not something you fork. [`sample_project_playbook.md`](sample_project_playbook.md) has a prompt you paste into an AI coding assistant from your own project. The assistant then copies only the pieces your app needs, renames them to fit, keeps the license headers, builds and runs your tests.
+The template is meant to be a reference, not something you fork. You give an AI coding assistant two files in your own project: a spec that says what to build, and a playbook that says how to build it from this template.
+
+[`sample_project_playbook.md`](sample_project_playbook.md) is the starting point for your playbook: copy it into your project, fill in its placeholders and change what does not fit. It is written for one assistant working in your own project, either on a new app or an existing one. Following it, the assistant reads your project and the template, writes a plan and waits for your approval. It then copies and renames only the pieces your app needs, keeps the license headers, builds step by step with tests, checks the result against the spec and reports.
+
+To use it:
+
+1. Write `spec.md` in your project. Number every requirement (R1.1, R1.2, and so on) so the plan, tests and report can refer to them. For a small addition, a few numbered lines are enough. For a new app, include:
+   - the app's display name and project name;
+   - device, orientation, appearance and minimum iOS version;
+   - each screen: what it shows, what each control does, and where it leads;
+   - what is saved, and whether the app uses the network;
+   - a link to the design, if there is one, with the frame for each screen;
+   - any files the app needs, such as images, and where they are.
+
+   [`Examples/RecipeBox_playbook.md`](Examples/RecipeBox_playbook.md) is an example spec.
+2. Copy `sample_project_playbook.md` next to it as `playbook.md` and replace its placeholders. Change any rule that does not fit your project, for example to allow a package.
+
+   | Placeholder | What it is | Example |
+   |-------------|------------|---------|
+   | `<TEMPLATE_PATH>` | Where this template's folder is on your Mac | `~/Templates/iOS App Template` |
+   | `<BUNDLE_ID_PREFIX>` | Your reverse domain; the bundle ID becomes this plus the app name in lowercase | `com.yourcompany` |
+
+3. Open your project in an AI coding assistant (Claude Code, Cursor, Copilot and the like) that can also read the template's folder, and send:
+
+   ```text
+   Build spec.md by following playbook.md. Stop for my approval after the plan.
+   ```
+
+4. The assistant may ask questions first, then writes `plan.md` and stops. Check its assumptions, which template pieces it copies or skips, the order of the steps, and that every requirement appears in its coverage table. Reply with changes, or approve.
+5. At the end, read its report: test counts, any requirement not met, what it copied and renamed, and what was unclear. The assistant does not commit; review the changes and commit them yourself.
+
+Keep `plan.md`: it records progress. To add something later, add numbered requirements to the spec and send the same prompt. The assistant adds steps for them to the plan and stops for approval again.
 
 ## Project structure
 
@@ -102,7 +133,7 @@ UI Tests/                 XCTest UI tests
 
 | Document | What it is for |
 |----------|----------------|
-| [`sample_project_playbook.md`](sample_project_playbook.md) | Prompt for using this template from another project |
+| [`sample_project_playbook.md`](sample_project_playbook.md) | Starting point for your own playbook: how one AI assistant builds an app from a spec and this template in your project |
 | [`Examples/RecipeBox_playbook.md`](Examples/RecipeBox_playbook.md) | Spec an AI assistant follows to build the example recipe app |
 | [`AI_INTEGRATION_GUIDE.md`](BasicTemplate/Doc/AI_INTEGRATION_GUIDE.md) | Starting point: rules, which guide to read for which task, prompts |
 | [`AI_ARCHITECTURE_AND_STANDARDS.md`](BasicTemplate/Doc/AI_ARCHITECTURE_AND_STANDARDS.md) | Architecture, folder rules, coding style, where new code goes, checklists |
