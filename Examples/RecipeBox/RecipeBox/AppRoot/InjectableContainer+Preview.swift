@@ -20,7 +20,7 @@ extension InjectableContainer {
         container.store(settings)
         container.store(AppModel.shared)
         container.store(AppDataStore())
-        container.store(InMemoryRecipeService(delay: .zero, defaults: settings) as RecipeServiceProtocol)
+        container.store(InMemoryRecipeService(delay: .zero) as RecipeServiceProtocol)
         return container
     }
     

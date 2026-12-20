@@ -18,33 +18,4 @@ enum UserDefaultKeys: String, CaseIterable {
     
     /// How the cooking flow is shown: a `CookingPresentation` raw value.
     case cookingPresentation
-    
-    // MARK: - Debug flags
-    
-    /// Debug builds only: makes loading recipes fail, to try the error state.
-    case simulateLoadFailure
-    
-    /// Default value for a debug flag, or nil for a normal setting.
-    ///
-    /// A key that returns a value here becomes an in-memory debug flag in debug builds:
-    /// reads start at this default, writes are kept in memory only, and everything resets on
-    /// the next launch. Release builds always return nil, so no debug flag ships.
-    ///
-    /// ```swift
-    /// case simulateSlowNetwork
-    /// ...
-    /// case .simulateSlowNetwork: return false
-    /// ```
-    var flagDefault: Bool? {
-        #if DEBUG
-        switch self {
-        case .cookingPresentation:
-            return nil
-        case .simulateLoadFailure:
-            return false
-        }
-        #else
-        return nil
-        #endif
-    }
 }

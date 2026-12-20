@@ -35,7 +35,7 @@ Only `AppCoordinator` reads the setting, presents the flow, and dismisses it. It
 
 The overlay is drawn outside the main `NavigationStack`, because SwiftUI does not support a stack inside another stack. Its state is in [OverlayState.swift](RecipeBox/Coordinator/OverlayState.swift). The user picks the style on Home.
 
-Progress is kept in `AppDataStore`, in memory only. It is lost when the app quits. The presentation setting is the only value saved to disk. The debug flag lives in memory, exists only in debug builds, and resets on every launch.
+Progress is kept in `AppDataStore`, in memory only. It is lost when the app quits. The presentation setting is the only value saved to disk.
 
 ## 3. Where each template pattern appears
 
@@ -48,10 +48,8 @@ Paths are relative to `Examples/RecipeBox/`.
 | Child coordinator | [CookingCoordinator.swift](RecipeBox/Coordinator/CookingCoordinator.swift), [ChildCoordinatorProtocol.swift](RecipeBox/Core/MVVM-C/ChildCoordinatorProtocol.swift) |
 | Dependency registration | [InjectableContainer+Ext.swift](RecipeBox/AppRoot/InjectableContainer+Ext.swift), [InjectableContainer.swift](RecipeBox/Core/Injection/InjectableContainer.swift) |
 | Service behind a protocol | [RecipeService.swift](RecipeBox/Services/RecipeService.swift) |
-| LoadState and AppError | [LoadState.swift](RecipeBox/Core/State/LoadState.swift), [AppError.swift](RecipeBox/Core/Errors/AppError.swift), used in [HomeViewModel.swift](RecipeBox/ViewsAndViewModels/Home/HomeViewModel.swift) |
 | Shared data | [AppDataStore.swift](RecipeBox/Models/AppDataStore.swift) |
 | Saved setting | [CookingPresentation.swift](RecipeBox/Models/CookingPresentation.swift), [UserDefaultsService.swift](RecipeBox/Services/UserDefaultsService.swift) |
-| Debug flag | [UserDefaultKeys.swift](RecipeBox/Services/UserDefaultKeys.swift), `simulateLoadFailure` in [RecipeService.swift](RecipeBox/Services/RecipeService.swift) |
 | Injected clock | `now` in [CookingTimer.swift](RecipeBox/ViewsAndViewModels/Cooking/Timer/CookingTimer.swift) |
 | Unit tests | [CookingTimerTests.swift](Unit%20Tests/CookingTimerTests.swift), [ChildCoordinatorTests.swift](Unit%20Tests/ChildCoordinatorTests.swift) |
 | UI tests | [UITests.swift](UI%20Tests/UITests.swift) |

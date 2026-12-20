@@ -12,37 +12,22 @@ import Foundation
 
 /// Loads the recipe categories.
 protocol RecipeServiceProtocol {
-    /// All categories with their recipes. Throws `AppError.server` in debug builds
-    /// while the `simulateLoadFailure` flag is on.
-    func categories() async throws -> [RecipeCategory]
+    /// All categories with their recipes.
+    func categories() async -> [RecipeCategory]
 }
 
 /// Recipes written in code, returned after a short delay to look like loading.
 final class InMemoryRecipeService: RecipeServiceProtocol {
     private let delay: Duration
-    private let defaults: UserDefaultsServiceProtocol
     
-    /// - Parameters:
-    ///   - delay: How long `categories()` waits. Tests pass `.zero`.
-    ///   - defaults: Where the `simulateLoadFailure` flag is read.
-    init(delay: Duration = .milliseconds(500), defaults: UserDefaultsServiceProtocol) {
+    /// - Parameter delay: How long `categories()` waits. Tests pass `.zero`.
+    init(delay: Duration = .milliseconds(500)) {
         self.delay = delay
-        self.defaults = defaults
     }
     
-    func categories() async throws -> [RecipeCategory] {
-        // Read when the load starts, so changing the flag while this load waits affects only the next load.
-        #if DEBUG
-        let shouldFail = defaults.bool(forKey: .simulateLoadFailure)
-        #else
-        let shouldFail = false // A release build never simulates a failure.
-        #endif
-        
+    func categories() async -> [RecipeCategory] {
         if delay > .zero {
-            try await Task.sleep(for: delay)
-        }
-        if shouldFail {
-            throw AppError.server(statusCode: 503, message: "Simulated load failure")
+            try? await Task.sleep(for: delay)
         }
         return Self.sampleCategories
     }

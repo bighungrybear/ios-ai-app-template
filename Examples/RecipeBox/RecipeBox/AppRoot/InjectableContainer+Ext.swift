@@ -28,7 +28,7 @@ extension InjectableContainer {
         store(AppDataStore())
         
         // Recipes (fake, in memory)
-        store(InMemoryRecipeService(defaults: settings) as RecipeServiceProtocol)
+        store(InMemoryRecipeService() as RecipeServiceProtocol)
         
         // Navigation: owns the stack, creates view models
         store(AppCoordinator())

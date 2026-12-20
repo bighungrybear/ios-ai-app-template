@@ -26,8 +26,8 @@ final class HomeViewModel<ScreenId: ScreenIdentifiable>: ScreenViewModel {
     var eventSubject = PassthroughSubject<Event, Never>()
     var cancellables = Set<AnyCancellable>()
     
-    /// The recipe list. Starts `idle`; `loadIfNeeded()` fills it.
-    private(set) var state: LoadState<[RecipeCategory]> = .idle
+    /// The recipe list, or nil until it has loaded. `loadIfNeeded()` fills it.
+    private(set) var categories: [RecipeCategory]?
     
     /// How the cooking flow opens. Changing it saves the choice.
     var cookingPresentation: CookingPresentation {
@@ -37,24 +37,12 @@ final class HomeViewModel<ScreenId: ScreenIdentifiable>: ScreenViewModel {
         }
     }
     
-    #if DEBUG
-    /// Debug builds only: makes the next load fail. Changing it reloads the list.
-    var simulateLoadFailure: Bool {
-        didSet {
-            guard simulateLoadFailure != oldValue else { return }
-            defaults.set(simulateLoadFailure, forKey: .simulateLoadFailure)
-            reload()
-        }
-    }
-    #endif
-    
     // Dependencies are taken once, in init, so no `await` ever reads the container.
     @ObservationIgnored private let recipeService: RecipeServiceProtocol
     @ObservationIgnored private let defaults: UserDefaultsServiceProtocol
     
-    /// The running load. Only the load whose number matches `loadCounter` may write `state`.
+    /// The load, or nil before it has started.
     @ObservationIgnored private var loadTask: Task<Void, Never>?
-    @ObservationIgnored private var loadCounter = 0
     
     // MARK: - Init
     
@@ -70,40 +58,20 @@ final class HomeViewModel<ScreenId: ScreenIdentifiable>: ScreenViewModel {
         self.recipeService = recipeService ?? container.resolve(RecipeServiceProtocol.self)
         self.defaults = defaults
         self.cookingPresentation = CookingPresentation.saved(in: defaults)
-        #if DEBUG
-        self.simulateLoadFailure = defaults.bool(forKey: .simulateLoadFailure)
-        #endif
     }
     
     // MARK: - Loading
     
-    /// Starts the first load. Does nothing once a load has started, so coming back from a
+    /// Loads the recipes. Does nothing once a load has started, so coming back from a
     /// pushed screen does not reload.
     func loadIfNeeded() {
-        guard case .idle = state else { return }
-        reload()
+        guard loadTask == nil else { return }
+        loadTask = Task { categories = await recipeService.categories() }
     }
     
-    /// Starts a new load, replacing any load still running. Retry and the debug toggle use it.
-    func reload() {
-        loadTask?.cancel()
-        loadCounter += 1
-        let number = loadCounter
-        state = .loading
-        loadTask = Task { await self.load(number: number) }
-    }
-    
-    /// Waits for the current load to finish. For tests.
+    /// Waits for the load to finish. For tests.
     func waitForLoad() async {
         await loadTask?.value
-    }
-    
-    private func load(number: Int) async {
-        let service = recipeService
-        let result = await LoadState.capture { try await service.categories() }
-        // An older load must not overwrite a newer one.
-        guard number == loadCounter else { return }
-        state = result
     }
     
     // MARK: - Actions

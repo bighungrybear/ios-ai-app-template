@@ -6,8 +6,7 @@
 //  SPDX-License-Identifier: Apache-2.0
 //
 
-// Lightweight wrapper around UserDefaults with dependency injection
-// support and optional in-memory debug flags.
+// Lightweight wrapper around UserDefaults with dependency injection support.
 
 import Foundation
 
@@ -45,56 +44,21 @@ protocol UserDefaultsServiceProtocol {
 }
 
 /// Default implementation, backed by `UserDefaults.standard` unless another suite is passed in.
-///
-/// Notes on `flagDefault` handling:
-/// - Keys with a non-nil `flagDefault` are treated as **in-memory feature flags**.
-/// - Reads for those keys come from an in-memory cache, seeded with `flagDefault`.
-/// - Writes update only the in-memory cache (not persistent UserDefaults).
-/// - This makes debug flags:
-///   - Reset on cold app start.
-///   - Safe to tweak during a session without polluting persisted defaults.
 final class UserDefaultsServiceImpl: UserDefaultsServiceProtocol {
     private let userDefaults: UserDefaults
-    
-    // In-memory cache for keys with `flagDefault` (non-persistent).
-    private var memoryCache: [UserDefaultKeys: Bool] = [:]
-    private let cacheLock = NSLock()
     
     init(userDefaults: UserDefaults = .standard) {
         self.userDefaults = userDefaults
     }
     
-    /// Get boolean value from memory cache or cold-boot default.
-    /// Only used for keys with `flagDefault` (which are always Bool).
-    private func getBoolFromMemoryCache(for key: UserDefaultKeys) -> Bool {
-        cacheLock.lock()
-        defer { cacheLock.unlock() }
-        
-        return memoryCache[key] ?? key.flagDefault ?? false
-    }
-    
-    /// Set value in memory cache.
-    private func setInMemoryCache(_ value: Bool, for key: UserDefaultKeys) {
-        cacheLock.lock()
-        defer { cacheLock.unlock() }
-        
-        memoryCache[key] = value
-    }
-    
     // MARK: - UserDefaultsServiceProtocol
     
     func bool(forKey key: UserDefaultKeys) -> Bool {
-        key.flagDefault != nil
-            ? getBoolFromMemoryCache(for: key)
-            : userDefaults.bool(forKey: key.rawValue)
+        userDefaults.bool(forKey: key.rawValue)
     }
     
     func set(_ value: Bool, forKey key: UserDefaultKeys) {
-        if key.flagDefault != nil {
-            setInMemoryCache(value, for: key)
-        } else {
-            userDefaults.set(value, forKey: key.rawValue)
-        }
+        userDefaults.set(value, forKey: key.rawValue)
     }
     
     func object(forKey key: UserDefaultKeys) -> Any? {

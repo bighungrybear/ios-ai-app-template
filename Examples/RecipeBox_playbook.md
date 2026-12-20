@@ -42,7 +42,7 @@ Chunks in the same wave run at the same time. A wave starts when the previous wa
 | 1 | 8.2 C1 Project setup | Medium | Low | Mechanical, but renaming an Xcode project breaks easily |
 | 2 | 8.3 C2 Data, service and settings | Medium | Medium | Follows existing patterns; defines types every later chunk uses |
 | 2 | 8.4 C3 Overlay presentation | Large | High | New navigation code; SwiftUI presentation and observation pitfalls |
-| 3 | 8.5 C4 Home screen | Medium | Medium | Standard screen with `LoadState` |
+| 3 | 8.5 C4 Home screen | Medium | Medium | Standard screen with one async load |
 | 3 | 8.6 C5 Recipe detail | Medium | Low | Simple screen, no async work |
 | 3 | 8.7 C6 Cooking flow | Large | High | Child coordinator, rebuilt stack, timer and injected clock |
 | 4 | 8.8 C7 Integration | Large | Medium | Joins every piece in `AppCoordinator` |
@@ -87,7 +87,7 @@ Finish with the report described in 2.4, item 5. Do not report a test as passing
 - An ingredient has a name and a quantity with its unit.
 - A step has an instruction and an optional timer in seconds.
 
-`Services/RecipeService.swift`: a protocol with an async method that returns the categories, and an in-memory implementation with a short delay (about 0.5 s). The delay is injectable so tests use zero.
+`Services/RecipeService.swift`: a protocol with an async, non-throwing method that returns the categories, and an in-memory implementation with a short delay (about 0.5 s). The delay is injectable so tests use zero.
 
 Exactly three categories. Write realistic content: 4 to 10 ingredients and 3 to 8 steps per recipe, with a timer on the steps that involve waiting.
 
@@ -102,10 +102,9 @@ Exactly three categories. Write realistic content: 4 to 10 ingredients and 3 to 
 ### 5.1 Home (replaces the placeholder)
 
 - A list with one section per category and a row per recipe (name, total time, difficulty).
-- Uses `LoadState`: show a progress view while loading, and on failure the `AppError` message with a Retry button.
+- Shows a progress view while the recipes load. The data is local and cannot fail to load, so there is no error message or Retry button.
 - A toolbar menu "Cooking opens as" with Sheet, Full screen and Overlay. The choice is saved with `UserDefaultsService` (add a key). Default: Full screen.
-- Debug builds only: a toggle "Simulate load failure", backed by a debug flag (`flagDefault`). Changing it reloads.
-- Replace the placeholder key `hasSeenWelcome` and its tests.
+- Replace the placeholder key `hasSeenWelcome` and its tests. Remove the template's debug flag support (`flagDefault` and the in-memory cache in `UserDefaultsService`): the example has no debug flags.
 
 ### 5.2 Recipe detail
 
@@ -145,7 +144,7 @@ This is the main design requirement. **`CookingCoordinator` and its screens must
 
 Unit tests (Swift Testing), with a fake or zero-delay service:
 
-- Home: loading ends in `loaded` with 3, 5 and 1 recipes; the failure flag gives `failed`; retry recovers.
+- Home: loading gives 3, 5 and 1 recipes, and runs only once.
 - Each presentation setting fills the matching slot (sheet, full cover or overlay) and leaves the others empty; `finished` and `closed` empty it.
 - Cooking flow: next and back change the stack; progress is saved on close, restored on resume and cleared on finish.
 - Timer: start, pause, reset and expiry, using the injected clock.
@@ -166,7 +165,7 @@ Workers rely on these names. Build to them exactly.
 | Contract | Owner | Shape |
 |---|---|---|
 | Models | C2 | `RecipeCategory`, `Recipe`, `Ingredient`, `RecipeStep` as in section 4; `Recipe.id: String`, `Recipe.totalMinutes: Int`, `RecipeStep.timerSeconds: Int?` |
-| Service | C2 | `protocol RecipeServiceProtocol { func categories() async throws -> [RecipeCategory] }`, implemented by `InMemoryRecipeService`, registered in `registerAll()` and `makePreview()`. Throws when the debug flag `simulateLoadFailure` is on |
+| Service | C2 | `protocol RecipeServiceProtocol { func categories() async -> [RecipeCategory] }`, implemented by `InMemoryRecipeService`, registered in `registerAll()` and `makePreview()`. |
 | Presentation setting | C2 | `nonisolated enum CookingPresentation: String, CaseIterable, Sendable { case sheet, fullScreen, overlay }`, saved under `UserDefaultKeys.cookingPresentation`; default `.fullScreen` |
 | Cooking progress | C2 | `AppDataStore.cookingProgress: [String: Int]`: recipe id to step index. A key exists only while a recipe has saved progress |
 | Overlay | C3 | `AppCoordinator.presentOverlay(_ viewModel: any ScreenViewModel)` and `dismissOverlay()`; the shown view model is `AppCoordinator.overlay.viewModel` |
@@ -186,9 +185,9 @@ Workers rely on these names. Build to them exactly.
 
 - **Model:** Medium, medium effort. **Wave:** 2.
 - **Spec:** section 4; the settings in 5.1; progress in 5.3; contracts Models, Service, Presentation setting and Cooking progress.
-- **Owns:** `App/Models/` (new model files, `CookingPresentation.swift`, `AppDataStore.swift`), `App/Services/RecipeService.swift`, `App/Services/UserDefaultKeys.swift`, `App/AppRoot/InjectableContainer+Ext.swift`, `App/AppRoot/InjectableContainer+Preview.swift`, `Unit Tests/BasicTests.swift`, `Unit Tests/RecipeServiceTests.swift`.
-- **Notes:** replace the `hasSeenWelcome` key with `cookingPresentation` and `simulateLoadFailure`, and update the tests that used it.
-- **Done when:** the service returns 3 categories with 3, 5 and 1 recipes, throws when the flag is on, and its tests pass.
+- **Owns:** `App/Models/` (new model files, `CookingPresentation.swift`, `AppDataStore.swift`), `App/Services/RecipeService.swift`, `App/Services/UserDefaultKeys.swift`, `App/Services/UserDefaultsService.swift`, `App/AppRoot/InjectableContainer+Ext.swift`, `App/AppRoot/InjectableContainer+Preview.swift`, `Unit Tests/BasicTests.swift`, `Unit Tests/FakeUserDefaultsService.swift`, `Unit Tests/RecipeServiceTests.swift`.
+- **Notes:** replace the `hasSeenWelcome` key with `cookingPresentation`, update the tests that used it, and remove the debug flag support as in 5.1.
+- **Done when:** the service returns 3 categories with 3, 5 and 1 recipes, and its tests pass.
 
 ### 8.4 C3: Overlay presentation
 
@@ -202,7 +201,7 @@ Workers rely on these names. Build to them exactly.
 - **Model:** Medium, medium effort. **Wave:** 3.
 - **Spec:** 5.1; contracts Service, Presentation setting and Home events.
 - **Owns:** `App/ViewsAndViewModels/Home/`, `Unit Tests/HomeViewModelTests.swift`.
-- **Done when:** the Home tests in section 7 pass and the preview shows the list, loading and failure states.
+- **Done when:** the Home tests in section 7 pass and the previews show the list and loading states.
 
 ### 8.6 C5: Recipe detail
 

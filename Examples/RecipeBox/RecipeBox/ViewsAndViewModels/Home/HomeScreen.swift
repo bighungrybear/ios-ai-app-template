@@ -23,35 +23,13 @@ struct HomeScreen<ScreenId: ScreenIdentifiable>: ScreenView {
                     presentationMenu
                 }
             }
-            #if DEBUG
-            .safeAreaInset(edge: .bottom) {
-                Toggle("Simulate load failure", isOn: $viewModel.simulateLoadFailure)
-                    .accessibilityIdentifier("simulate-failure-toggle")
-                    .padding()
-                    .background(.bar)
-            }
-            #endif
             // Starts only the first load; returning from a pushed screen does not reload.
             .task { viewModel.loadIfNeeded() }
     }
     
     @ViewBuilder
     private var content: some View {
-        switch viewModel.state {
-        case .idle, .loading:
-            ProgressView("Loading recipes")
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-        case .failed(let error):
-            ContentUnavailableView {
-                Label("Could not load recipes", systemImage: "exclamationmark.triangle")
-            } description: {
-                Text(error.errorDescription ?? "Something went wrong.")
-            } actions: {
-                Button("Retry") { viewModel.reload() }
-                    .buttonStyle(.borderedProminent)
-                    .accessibilityIdentifier("retry-button")
-            }
-        case .loaded(let categories):
+        if let categories = viewModel.categories {
             List {
                 ForEach(categories) { category in
                     Section(category.name) {
@@ -62,6 +40,9 @@ struct HomeScreen<ScreenId: ScreenIdentifiable>: ScreenView {
                 }
             }
             .accessibilityIdentifier("recipe-list")
+        } else {
+            ProgressView("Loading recipes")
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
     }
     
@@ -118,28 +99,8 @@ struct HomeScreen<ScreenId: ScreenIdentifiable>: ScreenView {
         HomeScreen<AppCoordinator.ScreenId>(
             viewModel: HomeViewModel<AppCoordinator.ScreenId>(
                 screenId: .home,
-                recipeService: InMemoryRecipeService(delay: .seconds(3600), defaults: InjectableContainer.current.resolve(UserDefaultsServiceProtocol.self))
+                recipeService: InMemoryRecipeService(delay: .seconds(3600))
             )
         )
     }
 }
-
-#if DEBUG
-private struct AlwaysFailingRecipeService: RecipeServiceProtocol {
-    func categories() async throws -> [RecipeCategory] {
-        throw AppError.server(statusCode: 503, message: "Simulated load failure")
-    }
-}
-
-#Preview("Failed") {
-    let _ = InjectableContainer.preparePreview()
-    return NavigationStack {
-        HomeScreen<AppCoordinator.ScreenId>(
-            viewModel: HomeViewModel<AppCoordinator.ScreenId>(
-                screenId: .home,
-                recipeService: AlwaysFailingRecipeService()
-            )
-        )
-    }
-}
-#endif

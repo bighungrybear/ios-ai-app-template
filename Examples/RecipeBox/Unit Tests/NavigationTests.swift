@@ -40,7 +40,7 @@ struct NavigationTests {
     init() {
         container.store(defaults as UserDefaultsServiceProtocol)
         container.store(store)
-        container.store(InMemoryRecipeService(delay: .zero, defaults: defaults) as RecipeServiceProtocol)
+        container.store(InMemoryRecipeService(delay: .zero) as RecipeServiceProtocol)
     }
     
     // MARK: Helpers

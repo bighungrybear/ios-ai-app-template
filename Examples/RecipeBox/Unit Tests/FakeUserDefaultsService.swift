@@ -19,7 +19,7 @@ final class FakeUserDefaultsService: UserDefaultsServiceProtocol {
         lock.lock()
         defer { lock.unlock() }
         
-        return storage[key.rawValue] as? Bool ?? key.flagDefault ?? false
+        return storage[key.rawValue] as? Bool ?? false
     }
     
     func set(_ value: Bool, forKey key: UserDefaultKeys) {

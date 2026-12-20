@@ -43,17 +43,6 @@ struct UserDefaultsServiceTests {
         service.set("sideways", forKey: .cookingPresentation)
         #expect(CookingPresentation.saved(in: service) == CookingPresentation.defaultValue)
     }
-    
-    @Test func theFailureFlagIsInMemoryAndOffByDefault() {
-        let defaults = freshDefaults()
-        let service = UserDefaultsServiceImpl(userDefaults: defaults)
-        #expect(!service.bool(forKey: .simulateLoadFailure))
-        service.set(true, forKey: .simulateLoadFailure)
-        #expect(service.bool(forKey: .simulateLoadFailure))
-        // A new service (a new launch) starts off again, and nothing was written to disk.
-        #expect(!UserDefaultsServiceImpl(userDefaults: defaults).bool(forKey: .simulateLoadFailure))
-        #expect(defaults.object(forKey: UserDefaultKeys.simulateLoadFailure.rawValue) == nil)
-    }
 }
 
 @MainActor
