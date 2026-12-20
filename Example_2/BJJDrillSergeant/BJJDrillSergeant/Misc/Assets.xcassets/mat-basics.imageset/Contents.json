@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "mat-basics.jpg",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

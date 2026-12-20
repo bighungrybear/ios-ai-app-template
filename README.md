@@ -87,7 +87,7 @@ To use it:
    - a link to the design, if there is one, with the frame for each screen;
    - any files the app needs, such as images, and where they are.
 
-   [`Example_1/RecipeBox_playbook.md`](Example_1/RecipeBox_playbook.md) is an example spec.
+   [`Example_1/spec.md`](Example_1/spec.md) and [`Example_2/spec.md`](Example_2/spec.md) are example specs.
 2. Copy `sample_project_playbook.md` next to it as `playbook.md` and replace its placeholders. Change any rule that does not fit your project, for example to allow a package.
 
    | Placeholder | What it is | Example |
@@ -106,6 +106,8 @@ To use it:
 
 Keep `plan.md`: it records progress. To add something later, add numbered requirements to the spec and send the same prompt. The assistant adds steps for them to the plan and stops for approval again.
 
+For an app large enough to split among several sub-agents working at once, base your playbook on [`Example_2/playbook.md`](Example_2/playbook.md) instead; it built BJJ Drill Sergeant.
+
 ## Project structure
 
 ```
@@ -123,7 +125,8 @@ BasicTemplate/
 ├── ViewsAndViewModels/   One folder per screen (Home/)
 ├── Doc/                  Guides
 └── Misc/                 Assets
-Example_1/                Recipe Box: a finished example app and the playbook that builds it
+Example_1/                Recipe Box: a finished example app and the spec that builds it
+Example_2/                BJJ Drill Sergeant: a larger example app, its spec and a playbook for any app
 Config/                   Debug and Release build settings, Info.plist
 Unit Tests/               Swift Testing unit tests
 UI Tests/                 XCTest UI tests
@@ -134,7 +137,9 @@ UI Tests/                 XCTest UI tests
 | Document | What it is for |
 |----------|----------------|
 | [`sample_project_playbook.md`](sample_project_playbook.md) | Starting point for your own playbook: how one AI assistant builds an app from a spec and this template in your project |
-| [`Example_1/RecipeBox_playbook.md`](Example_1/RecipeBox_playbook.md) | Spec an AI assistant follows to build the example recipe app |
+| [`Example_1/spec.md`](Example_1/spec.md) | Spec an AI assistant follows to build the example recipe app |
+| [`Example_2/spec.md`](Example_2/spec.md) | Spec of a larger example app with tabs, saved data and a Figma design |
+| [`Example_2/playbook.md`](Example_2/playbook.md) | Complete playbook that plans and builds any app from a spec with several sub-agents at once; it built BJJ Drill Sergeant |
 | [`AI_INTEGRATION_GUIDE.md`](BasicTemplate/Doc/AI_INTEGRATION_GUIDE.md) | Starting point: rules, which guide to read for which task, prompts |
 | [`AI_ARCHITECTURE_AND_STANDARDS.md`](BasicTemplate/Doc/AI_ARCHITECTURE_AND_STANDARDS.md) | Architecture, folder rules, coding style, where new code goes, checklists |
 | [`COORDINATOR_GUIDE.md`](BasicTemplate/Doc/COORDINATOR_GUIDE.md) | How navigation works, adding screens, child coordinators and services, shared data |

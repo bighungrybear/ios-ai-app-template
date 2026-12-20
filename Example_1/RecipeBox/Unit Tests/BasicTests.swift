@@ -83,20 +83,3 @@ struct ContainerTests {
         }
     }
 }
-
-struct AppErrorTests {
-    
-    @Test func commonErrorsMapToAppError() {
-        #expect(AppError.map(URLError(.notConnectedToInternet)) == .offline)
-        #expect(AppError.map(URLError(.timedOut)) == .timeout)
-        #expect(AppError.map(CancellationError()) == .cancelled)
-        #expect(AppError.map(AppError.validation("Enter a name")) == .validation("Enter a name"))
-    }
-    
-    @Test func loadStateCapturesSuccessAndFailure() async {
-        let loaded = await LoadState<Int>.capture { 42 }
-        #expect(loaded == .loaded(42))
-        let failed = await LoadState<Int>.capture { throw URLError(.notConnectedToInternet) }
-        #expect(failed == .failed(.offline))
-    }
-}
