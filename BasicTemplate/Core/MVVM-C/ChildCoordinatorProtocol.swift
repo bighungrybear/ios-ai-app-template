@@ -7,7 +7,6 @@
 //
 
 import Foundation
-import Combine
 
 /// Protocol for a child coordinator (subcoordinator): a coordinator that runs a flow for a
 /// parent coordinator. A flow is a group of screens with a start and an end, such as onboarding,
@@ -15,8 +14,11 @@ import Combine
 ///
 /// A child coordinator is built like `AppCoordinator`: its own `ScreenId` enum, `buildView`,
 /// `createViewModel` and factory methods. It has its own navigation stack, so the parent shows it
-/// as a sheet or full screen cover. It reports back to the parent with events, the same way
-/// a ViewModel reports to its coordinator.
+/// as a sheet or full screen cover.
+///
+/// A child coordinator is also a ScreenViewModel: to its parent it is the ViewModel of one more
+/// screen. The parent creates it in a factory method, presents it and subscribes to its events,
+/// the same way as for any other ViewModel.
 ///
 /// HOW TO ADD A CHILD COORDINATOR:
 /// ===============================
@@ -25,9 +27,12 @@ import Combine
 /// ------------------------------------
 /// Create Coordinator/MyFlowCoordinator.swift, built like AppCoordinator.swift:
 /// - Must conform to ChildCoordinatorProtocol
+/// - Must be generic over the parent's screen IDs, the way a ViewModel is:
+///   final class MyFlowCoordinator<ParentScreenId: ScreenIdentifiable>: ChildCoordinatorProtocol
 /// - Must have its own ScreenId enum with the flow's screens (Example: case welcome, permissions)
 /// - Must have Event type: what the flow tells its parent (Example: case finished)
-/// - Must have: observablePath, eventSubject properties
+/// - Must have: observablePath (as in AppCoordinator), and screenId, eventSubject, cancellables
+///   (as in a ViewModel). screenId is a ParentScreenId: the flow's case in the parent's ScreenId enum
 /// - Add each screen the same way as in AppCoordinator (buildView, createViewModel, factory method)
 /// - Tell the parent the flow is done using: eventSubject.send(.finished)
 ///
@@ -39,7 +44,7 @@ import Combine
 /// Step 3: Register in the Parent's buildView
 /// ------------------------------------------
 ///   case .myFlow:
-///       ChildCoordinatorScreen<ScreenId, MyFlowCoordinator>.from(viewModel: viewModel)
+///       ChildCoordinatorScreen<MyFlowCoordinator<ScreenId>>.from(viewModel: viewModel)
 ///
 /// Step 4: Register in the Parent's createViewModel
 /// ------------------------------------------------
@@ -48,11 +53,8 @@ import Combine
 ///
 /// Step 5: Create Factory Method in the Parent
 /// -------------------------------------------
-///   private func createMyFlowViewModel() -> ChildCoordinatorViewModel<ScreenId, MyFlowCoordinator> {
-///       var viewModel = ChildCoordinatorViewModel<ScreenId, MyFlowCoordinator>(
-///           screenId: .myFlow,
-///           child: MyFlowCoordinator()
-///       )
+///   private func createMyFlowViewModel() -> MyFlowCoordinator<ScreenId> {
+///       var viewModel = MyFlowCoordinator<ScreenId>(screenId: .myFlow)
 ///       subscribeToViewModelEvents(&viewModel) { [weak self] event in
 ///           switch event {
 ///           case .finished:
@@ -70,11 +72,8 @@ import Combine
 /// Do not push it with navigate(to:): SwiftUI does not support a NavigationStack inside another one.
 ///
 /// For a detailed guide, see Doc/COORDINATOR_GUIDE.md
-protocol ChildCoordinatorProtocol: CoordinatorProtocol {
-    /// Associated type for events the flow sends to its parent
-    associatedtype EventType
-    
-    /// Internal event subject for Combine-based event publishing.
-    /// The parent subscribes to it through `ChildCoordinatorViewModel`
-    var eventSubject: PassthroughSubject<EventType, Never> { get }
+protocol ChildCoordinatorProtocol: CoordinatorProtocol, ScreenViewModel {
+    // No requirements of its own:
+    // - CoordinatorProtocol: the flow's screens (ScreenId, observablePath, buildView, createViewModel)
+    // - ScreenViewModel: the flow as one screen of its parent (screenId, eventSubject, cancellables)
 }

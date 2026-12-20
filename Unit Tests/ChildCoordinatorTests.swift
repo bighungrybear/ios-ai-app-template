@@ -16,7 +16,7 @@ import Testing
 
 /// The flow: two screens, then it tells its parent it is done
 @MainActor
-private final class FlowCoordinator: ChildCoordinatorProtocol {
+private final class FlowCoordinator<ParentScreenId: ScreenIdentifiable>: ChildCoordinatorProtocol {
     
     enum ScreenId: String, ScreenIdentifiable {
         case first
@@ -28,10 +28,15 @@ private final class FlowCoordinator: ChildCoordinatorProtocol {
         case finished
     }
     
+    /// The flow's screen identifier in the parent's ScreenId enum
+    let screenId: ParentScreenId
+    
     let observablePath = ObservablePath<ScreenId>()
     let eventSubject = PassthroughSubject<Event, Never>()
+    var cancellables = Set<AnyCancellable>()
     
-    init() {
+    init(screenId: ParentScreenId) {
+        self.screenId = screenId
         observablePath.rootViewModelCreate = { [weak self] in
             return self?.createViewModel(for: .first)
         }
@@ -62,7 +67,7 @@ private final class ParentCoordinator: CoordinatorProtocol {
     func buildView(viewModel: (any ScreenViewModel)?) -> some View {
         switch viewModel?.screenId as? ScreenId {
         case .flow:
-            ChildCoordinatorScreen<ScreenId, FlowCoordinator>.from(viewModel: viewModel)
+            ChildCoordinatorScreen<FlowCoordinator<ScreenId>>.from(viewModel: viewModel)
         default:
             EmptyView()
         }
@@ -77,11 +82,8 @@ private final class ParentCoordinator: CoordinatorProtocol {
         }
     }
     
-    private func createFlowViewModel() -> ChildCoordinatorViewModel<ScreenId, FlowCoordinator> {
-        var viewModel = ChildCoordinatorViewModel<ScreenId, FlowCoordinator>(
-            screenId: .flow,
-            child: FlowCoordinator()
-        )
+    private func createFlowViewModel() -> FlowCoordinator<ScreenId> {
+        var viewModel = FlowCoordinator<ScreenId>(screenId: .flow)
         
         subscribeToViewModelEvents(&viewModel) { [weak self] event in
             switch event {
@@ -97,13 +99,12 @@ private final class ParentCoordinator: CoordinatorProtocol {
 @MainActor
 struct ChildCoordinatorTests {
     
-    private typealias FlowViewModel = ChildCoordinatorViewModel<ParentCoordinator.ScreenId, FlowCoordinator>
+    private typealias Flow = FlowCoordinator<ParentCoordinator.ScreenId>
     
-    /// Presents the flow and returns its child coordinator
-    private func presentFlow(in parent: ParentCoordinator) throws -> FlowCoordinator {
+    /// Presents the flow and returns its child coordinator, which is the parent's view model for it
+    private func presentFlow(in parent: ParentCoordinator) throws -> Flow {
         parent.presentFullCover(to: .flow)
-        let viewModel = try #require(parent.observablePath.fullCoverViewModel as? FlowViewModel)
-        return viewModel.child
+        return try #require(parent.observablePath.fullCoverViewModel as? Flow)
     }
     
     @Test func theParentPresentsTheFlowLikeAScreen() throws {
@@ -111,7 +112,8 @@ struct ChildCoordinatorTests {
         let child = try presentFlow(in: parent)
         
         #expect(parent.observablePath.fullCover?.id == "flow")
-        #expect(child.observablePath.rootViewModel?.screenId as? FlowCoordinator.ScreenId == .first)
+        #expect(child.screenId == .flow)
+        #expect(child.observablePath.rootViewModel?.screenId as? Flow.ScreenId == .first)
     }
     
     @Test func theFlowHasItsOwnStack() throws {
@@ -137,7 +139,7 @@ struct ChildCoordinatorTests {
     @Test func aSwipedAwaySheetReleasesTheFlow() {
         let parent = ParentCoordinator()
         parent.presentSheet(to: .flow)
-        weak var child = (parent.observablePath.sheetViewModel as? FlowViewModel)?.child
+        weak var child = parent.observablePath.sheetViewModel as? Flow
         #expect(child != nil)
         
         // What SwiftUI does when the user swipes the sheet down

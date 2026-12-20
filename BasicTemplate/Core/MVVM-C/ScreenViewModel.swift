@@ -17,11 +17,14 @@ protocol ScreenViewModel {
     /// Associated type for events emitted by this ViewModel
     associatedtype EventType
     
-    /// Screen identifier enum - must be a String-backed enum
-    associatedtype ScreenId: ScreenIdentifiable
+    /// Screen identifier enum - must be a String-backed enum.
+    /// Inferred from `screenId`, so a ViewModel never writes it out. It is not named `ScreenId`
+    /// so that a child coordinator, which has a `ScreenId` enum of its own, can also be
+    /// a ScreenViewModel of its parent (see ChildCoordinatorProtocol.swift)
+    associatedtype ScreenIdType: ScreenIdentifiable
     
     /// Screen path identifier for navigation
-    var screenId: ScreenId { get }
+    var screenId: ScreenIdType { get }
     
     /// Internal event subject for Combine-based event publishing
     var eventSubject: PassthroughSubject<EventType, Never> { get }

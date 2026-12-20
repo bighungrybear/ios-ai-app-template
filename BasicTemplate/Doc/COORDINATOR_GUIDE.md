@@ -148,7 +148,6 @@ BasicTemplate/
 ├── Core/                       # Core protocols & infrastructure
 │   ├── MVVM-C/
 │   │   ├── ChildCoordinatorProtocol.swift
-│   │   ├── ChildCoordinatorViewModel.swift
 │   │   ├── CoordinatorProtocol.swift
 │   │   ├── ObservablePath.swift
 │   │   ├── ScreenIdViewModel.swift
@@ -254,8 +253,8 @@ enum Event: ScreenEvent {  // ← Must conform to ScreenEvent
 - **Purpose**: Defines the interface all ViewModels must implement
 - **Required Properties**:
   - `associatedtype EventType: ScreenEvent` - Your Event enum
-  - `associatedtype ScreenId: ScreenIdentifiable` - Your ScreenId enum
-  - `var screenId: ScreenId { get }` - The current screen ID
+  - `associatedtype ScreenIdType: ScreenIdentifiable` - Your ScreenId enum (inferred from `screenId`, you never write it)
+  - `var screenId: ScreenIdType { get }` - The current screen ID
   - `var eventSubject: PassthroughSubject<EventType, Never> { get }` - For emitting events
   - `var eventPublisher: AnyPublisher<EventType, Never> { get }` - Public publisher (has default impl)
   - `var cancellables: Set<AnyCancellable> { get set }` - For Combine subscriptions
@@ -826,19 +825,18 @@ A child coordinator runs a flow for a parent coordinator. A flow is a group of s
 
 ### How It Works
 
-A child coordinator is built like `AppCoordinator`. To its parent, the whole flow is one screen:
+A child coordinator is built like `AppCoordinator`. To its parent, the whole flow is one screen, and the child coordinator is that screen's ViewModel:
 
 ```
 AppCoordinator (parent)
 │  presentFullCover(to: .onboarding)
 ▼
-ChildCoordinatorViewModel          ← the flow's ViewModel in the parent
-│  keeps the child alive, passes its events to the parent
+OnboardingCoordinator (child)      ← the flow's ViewModel in the parent, and a coordinator
+│                                    with its own ScreenId and NavigationStack
 ▼
 ChildCoordinatorScreen             ← the flow's View in the parent
 │  shows CoordinatorView(coordinator: child)
 ▼
-OnboardingCoordinator (child)      ← its own ScreenId and NavigationStack
    welcome → permissions → eventSubject.send(.finished)
                                    │
 AppCoordinator  ◄──────────────────┘  receives .finished, calls dismissFullCover()
@@ -846,11 +844,15 @@ AppCoordinator  ◄──────────────────┘  re
 
 | Piece | File | What it does |
 |-------|------|--------------|
-| `ChildCoordinatorProtocol` | `Core/MVVM-C/ChildCoordinatorProtocol.swift` | A `CoordinatorProtocol` with an `Event` type and an `eventSubject` to report to its parent |
-| `ChildCoordinatorViewModel` | `Core/MVVM-C/ChildCoordinatorViewModel.swift` | The parent's ViewModel for the flow: keeps the child alive and passes its events on |
+| `ChildCoordinatorProtocol` | `Core/MVVM-C/ChildCoordinatorProtocol.swift` | `CoordinatorProtocol` and `ScreenViewModel` together: a coordinator for the flow's screens that is also the flow's ViewModel in the parent |
 | `ChildCoordinatorScreen` | `Coordinator/ChildCoordinatorScreen.swift` | The parent's View for the flow: a `CoordinatorView` for the child |
 
 Everything else is reused. The child gets `navigate(to:)`, `navigateBack()`, sheets and full screen covers from `CoordinatorProtocol`, and keeps its stack in its own `ObservablePath`. The parent registers the flow in the same 4 places as a screen and receives its events with `subscribeToViewModelEvents`.
+
+A child coordinator has two screen ID types, so their names matter:
+
+- `ScreenId` is its own enum: the screens inside the flow, as in `AppCoordinator`.
+- `ParentScreenId` is its generic parameter: the parent's screen IDs. The child's `screenId` property is the flow's case in that enum. It is generic the way a ViewModel is generic over `ScreenId`, so the child does not know which coordinator presents it.
 
 ### Complete Example: An Onboarding Flow
 
@@ -897,7 +899,7 @@ final class PermissionsViewModel<ScreenId: ScreenIdentifiable>: ScreenViewModel 
 ```swift
 /// Child coordinator for the onboarding flow: Welcome, then Permissions.
 /// AppCoordinator presents it as a full screen cover and dismisses it when it sends `.finished`.
-final class OnboardingCoordinator: ChildCoordinatorProtocol {
+final class OnboardingCoordinator<ParentScreenId: ScreenIdentifiable>: ChildCoordinatorProtocol {
     
     // MARK: Type
     
@@ -921,19 +923,28 @@ final class OnboardingCoordinator: ChildCoordinatorProtocol {
     
     // MARK: Properties
     
+    /// The flow's case in the parent's ScreenId enum - REQUIRED by ScreenViewModel protocol
+    let screenId: ParentScreenId
+    
     /// Observable navigation path wrapper for SwiftUI binding
     let observablePath = ObservablePath<ScreenId>()
     
     /// Sends events to the parent coordinator
     let eventSubject = PassthroughSubject<Event, Never>()
     
+    /// Cancellables storage
+    var cancellables = Set<AnyCancellable>()
+    
     /// The screen at the bottom of the flow's stack
     let root: ScreenId
     
     // MARK: Lifecycle
     
-    /// - Parameter root: The first screen.
-    init(root: ScreenId = .welcome) {
+    /// - Parameters:
+    ///   - screenId: The flow's case in the parent's ScreenId enum.
+    ///   - root: The first screen.
+    init(screenId: ParentScreenId, root: ScreenId = .welcome) {
+        self.screenId = screenId
         self.root = root
         // Creates the first screen when the flow starts
         observablePath.rootViewModelCreate = { [weak self] in
@@ -1016,7 +1027,7 @@ case onboarding
 **In buildView method:**
 ```swift
 case .onboarding:
-    ChildCoordinatorScreen<ScreenId, OnboardingCoordinator>.from(viewModel: viewModel)
+    ChildCoordinatorScreen<OnboardingCoordinator<ScreenId>>.from(viewModel: viewModel)
 ```
 
 **In createViewModel method:**
@@ -1025,13 +1036,10 @@ case .onboarding:
     return createOnboardingViewModel()
 ```
 
-**Factory method:**
+**Factory method** (the child coordinator is the ViewModel, so this is the same as for a screen):
 ```swift
-private func createOnboardingViewModel() -> ChildCoordinatorViewModel<ScreenId, OnboardingCoordinator> {
-    var viewModel = ChildCoordinatorViewModel<ScreenId, OnboardingCoordinator>(
-        screenId: .onboarding,
-        child: OnboardingCoordinator()
-    )
+private func createOnboardingViewModel() -> OnboardingCoordinator<ScreenId> {
+    var viewModel = OnboardingCoordinator<ScreenId>(screenId: .onboarding)
     
     subscribeToViewModelEvents(&viewModel) { [weak self] event in
         switch event {
@@ -1268,10 +1276,11 @@ final class ProfileViewModel<ScreenId: ScreenIdentifiable>: ScreenViewModel {
 
 ### Quick Checklist for New Child Coordinator
 
-- [ ] Create `Coordinator/{Flow}Coordinator.swift` conforming to `ChildCoordinatorProtocol`, with its own `ScreenId` and `Event` enums
+- [ ] Create `Coordinator/{Flow}Coordinator.swift`: `final class {Flow}Coordinator<ParentScreenId: ScreenIdentifiable>: ChildCoordinatorProtocol`, with its own `ScreenId` and `Event` enums
+- [ ] Give it `observablePath` (as in `AppCoordinator`) and `screenId: ParentScreenId`, `eventSubject`, `cancellables` (as in a ViewModel)
 - [ ] Add the flow's screens to it the same way as to `AppCoordinator` (`buildView`, `createViewModel`, factory methods)
 - [ ] Send the flow's result with `eventSubject.send(...)`
-- [ ] In the parent: a `ScreenId` case, a `ChildCoordinatorScreen` case in `buildView`, a `createViewModel` case and a factory method that handles the child's events
+- [ ] In the parent: a `ScreenId` case, a `ChildCoordinatorScreen` case in `buildView`, a `createViewModel` case and a factory method that creates the child and handles its events
 - [ ] Start it with `presentFullCover(to:)` or `presentSheet(to:)`, never `navigate(to:)`
 
 ### Protocol Usage Summary
@@ -1282,7 +1291,7 @@ final class ProfileViewModel<ScreenId: ScreenIdentifiable>: ScreenViewModel {
 | `ScreenEvent` | ViewModel's `Event` enum | Marker for all ViewModel events | Empty protocol (just marker) |
 | `ScreenViewModel` | All ViewModels | Defines ViewModel interface | Requires `screenId`, `eventSubject`, `cancellables`, `EventType` |
 | `ScreenView` | All Views | Enables type-safe view creation | Requires `ViewModelType`, `init(viewModel:)` |
-| `ChildCoordinatorProtocol` | Child coordinators | A coordinator that runs a flow for a parent | Everything `CoordinatorProtocol` requires, plus `EventType` and `eventSubject` |
+| `ChildCoordinatorProtocol` | Child coordinators | A coordinator that runs a flow for a parent, and is the flow's ViewModel in that parent | Everything `CoordinatorProtocol` and `ScreenViewModel` require |
 
 ### AppCoordinator Integration Points
 

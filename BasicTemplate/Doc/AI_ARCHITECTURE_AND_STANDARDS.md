@@ -181,7 +181,6 @@ BasicTemplate/
 │   ├── MVVM-C/                       # Architecture protocols & infrastructure
 │   │   ├── CoordinatorProtocol.swift # Navigation interface + default impls
 │   │   ├── ChildCoordinatorProtocol.swift  # Coordinator that runs a flow for a parent
-│   │   ├── ChildCoordinatorViewModel.swift # The parent's ViewModel for a flow
 │   │   ├── ObservablePath.swift      # Navigation stack state
 │   │   ├── ScreenView.swift          # View protocol + .from() factory
 │   │   ├── ScreenViewModel.swift     # ViewModel protocol

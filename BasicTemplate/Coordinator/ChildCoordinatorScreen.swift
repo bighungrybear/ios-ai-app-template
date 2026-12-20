@@ -12,21 +12,22 @@ import SwiftUI
 ///
 /// The parent registers it in buildView like any other screen:
 ///   case .myFlow:
-///       ChildCoordinatorScreen<ScreenId, MyFlowCoordinator>.from(viewModel: viewModel)
-struct ChildCoordinatorScreen<ScreenId: ScreenIdentifiable, Child: ChildCoordinatorProtocol>: ScreenView {
-    typealias ViewModelType = ChildCoordinatorViewModel<ScreenId, Child>
+///       ChildCoordinatorScreen<MyFlowCoordinator<ScreenId>>.from(viewModel: viewModel)
+struct ChildCoordinatorScreen<Child: ChildCoordinatorProtocol>: ScreenView {
+    /// The child coordinator is the ViewModel of this screen
+    typealias ViewModelType = Child
     
-    @State private var viewModel: ChildCoordinatorViewModel<ScreenId, Child>
+    @State private var viewModel: Child
     
     var body: some View {
         // The same root view the app uses, driven by the child's ObservablePath.
         // Views inside the flow get the child from @Environment(\.coordinator).
         // Present this screen as a sheet or full screen cover, never push it:
         // SwiftUI does not support a NavigationStack inside another one
-        CoordinatorView(coordinator: viewModel.child)
+        CoordinatorView(coordinator: viewModel)
     }
     
-    init(viewModel: ChildCoordinatorViewModel<ScreenId, Child>) {
+    init(viewModel: Child) {
         self._viewModel = State(wrappedValue: viewModel)
     }
 }
