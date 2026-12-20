@@ -301,12 +301,12 @@ final class UserDefaultsServiceImpl: UserDefaultsServiceProtocol { ... }
 
 ### 5.6 Singleton + DI Hybrid
 
-Shared instances use `nonisolated(unsafe) static let shared` and are registered in the container:
+Shared instances use `static let shared` and are registered in the container:
 
 ```swift
 @Observable
 final class AppModel {
-    nonisolated(unsafe) static let shared = AppModel()
+    static let shared = AppModel()
 }
 // Registered: store(AppModel.shared)
 ```

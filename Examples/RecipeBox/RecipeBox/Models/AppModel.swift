@@ -21,7 +21,7 @@ enum AppLifecycleEvent: Equatable {
 @Observable
 final class AppModel {
     
-    nonisolated(unsafe) static let shared = AppModel()
+    static let shared = AppModel()
     
     // MARK: - Properties
     

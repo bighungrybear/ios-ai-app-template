@@ -46,7 +46,6 @@ Chunks in the same wave run at the same time. A wave starts when the previous wa
 | 4 | 8.8 C7 Integration | Large | Medium | Joins every piece in `AppCoordinator` |
 | 5 | 8.9 C8 UI tests | Medium | Medium | Needs the finished app and stable accessibility identifiers |
 | 5 | 8.10 C9 Example README | Small | Low | Short write-up of finished code |
-| 6 | 8.11 C10 Port to the new child coordinator API | Medium | Medium | Precise spec and a reference to copy, but generics and memory tests need care |
 | End | Final review (orchestrator) | Large | High | Checks section 9 and the design rule in section 6 |
 
 ### 2.4 Rules for parallel workers
@@ -238,30 +237,6 @@ Workers rely on these names. Build to them exactly.
 - **Spec:** item 4 of section 9.
 - **Owns:** `README.md`.
 - **Done when:** the README is under a page and every file path in it exists.
-
-### 8.11 C10: Port to the new child coordinator API
-
-- **Model:** Medium, medium effort. **Wave:** 6, alone.
-- **When:** only if `Examples/RecipeBox/` was built before the template dropped `ChildCoordinatorViewModel`. A child coordinator is now itself the ViewModel its parent presents. RecipeBox has its own copy of the template's core files and still uses the old wrapper. Before the template changed, those copies were identical to the template's apart from the `RecipeBox` name in the file header and import.
-- **Spec:** read these first, as the reference for the new API. Their paths are from the repository root:
-  - `BasicTemplate/Core/MVVM-C/ScreenViewModel.swift` (associated type renamed to `ScreenIdType`)
-  - `BasicTemplate/Core/MVVM-C/ChildCoordinatorProtocol.swift` (now `CoordinatorProtocol` + `ScreenViewModel`; its header has the step list)
-  - `BasicTemplate/Coordinator/ChildCoordinatorScreen.swift` (one generic parameter: the child)
-  - `Unit Tests/ChildCoordinatorTests.swift`
-  - `BasicTemplate/Doc/COORDINATOR_GUIDE.md`, section "Child Coordinators (Subcoordinators)"
-- **Owns:** everything under `Examples/RecipeBox/`. Change nothing outside it.
-- **Contract:** Cooking flow in 8.1, which already shows the new shape. The old one was `CookingCoordinator(recipe: Recipe)`; its events and resuming stay the same.
-- **Steps:**
-  1. Bring the four Swift files above (not the guide) over to RecipeBox's copies, keeping RecipeBox's header name, `@testable import`, and its one wording difference in the `ChildCoordinatorProtocol` header. Delete `App/Core/MVVM-C/ChildCoordinatorViewModel.swift`.
-  2. Make `CookingCoordinator` generic over the parent's screen IDs (`CookingCoordinator<ParentScreenId: ScreenIdentifiable>`) and give it `screenId: ParentScreenId` and `cancellables`, as in the guide's `OnboardingCoordinator`. Keep its existing init parameters.
-  3. Update `AppCoordinator` (`buildView` and the cooking factory method) and every test that uses `ChildCoordinatorViewModel` or `.child` (`NavigationTests`, `CookingFlowTests`) so they use the coordinator directly. Keep what each test checks; only change how it reaches the coordinator.
-  4. Update `README.md` where it describes the wrapper.
-- **Notes:** keep the code style of the surrounding files, including comments and indented blank lines. Do not change behaviour, the three presentation styles (sheet, full screen, overlay), or anything else.
-- **Done when:**
-  1. Searching `Examples/RecipeBox/` for `ChildCoordinatorViewModel` finds nothing.
-  2. All unit and UI tests pass with the command in item 1 of section 9.
-  3. `git status` shows no changes outside `Examples/RecipeBox/` beyond those already there.
-- **Report:** what changed, the test results, and anything in the template's guide that was unclear or wrong.
 
 ## 9. Done when
 

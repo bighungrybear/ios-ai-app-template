@@ -152,13 +152,17 @@ extension AppCoordinator {
     // 4. Returns the ViewModel
     
     private func createHomeViewModel() -> HomeViewModel<ScreenId> {
-        var viewModel = HomeViewModel<ScreenId>(screenId: .home)
+        let viewModel = HomeViewModel<ScreenId>(screenId: .home)
         
-        subscribeToViewModelEvents(&viewModel) { event in
-            // Home has no events yet. Add a case to HomeViewModel.Event and handle it here,
-            // for example: case .openDetail(let id): self?.push(createDetailViewModel(id: id))
-            switch event {}
-        }
+        // Home has no events yet. Add a case to HomeViewModel.Event, then add the call here
+        // (and change `let` to `var`) with a handler for it, for example:
+        // subscribeToViewModelEvents(&viewModel) { [weak self] event in
+        //     guard let self else { return }
+        //     switch event {
+        //     case .openDetail(let id):
+        //         push(createDetailViewModel(id: id))
+        //     }
+        // }
         
         return viewModel
     }

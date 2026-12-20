@@ -53,7 +53,8 @@ final class CookingCoordinator<ParentScreenId: ScreenIdentifiable>: ChildCoordin
     private let now: () -> Date
     
     /// Step index to timer. They are kept here, not in the step screens, so a timer keeps its time
-    /// while the user is on another step. They are gone when the flow is
+    /// while the user is on another step. They are discarded when the flow is closed or
+    /// finished, since they live on the coordinator
     private var timers: [Int: CookingTimer] = [:]
     
     /// The step on screen, or `nil` on the prepare and finished screens

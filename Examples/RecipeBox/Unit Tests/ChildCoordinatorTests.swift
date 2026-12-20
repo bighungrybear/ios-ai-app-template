@@ -139,7 +139,7 @@ struct ChildCoordinatorTests {
     @Test func aSwipedAwaySheetReleasesTheFlow() {
         let parent = ParentCoordinator()
         parent.presentSheet(to: .flow)
-        weak var child = parent.observablePath.sheetViewModel as? Flow
+        weak let child = parent.observablePath.sheetViewModel as? Flow
         #expect(child != nil)
         
         // What SwiftUI does when the user swipes the sheet down
