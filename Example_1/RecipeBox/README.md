@@ -13,7 +13,7 @@ To run the tests from the terminal, pick an installed simulator. Run these comma
 
 ```bash
 xcrun simctl list devices available
-cd "Examples/RecipeBox"
+cd "Example_1/RecipeBox"
 xcodebuild -project RecipeBox.xcodeproj -scheme RecipeBox -destination 'platform=iOS Simulator,name=<installed iPhone>' test -parallel-testing-enabled NO
 ```
 
@@ -39,7 +39,7 @@ Progress is kept in `AppDataStore`, in memory only. It is lost when the app quit
 
 ## 3. Where each template pattern appears
 
-Paths are relative to `Examples/RecipeBox/`.
+Paths are relative to `Example_1/RecipeBox/`.
 
 | Pattern | File |
 |---|---|

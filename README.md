@@ -87,7 +87,7 @@ To use it:
    - a link to the design, if there is one, with the frame for each screen;
    - any files the app needs, such as images, and where they are.
 
-   [`Examples/RecipeBox_playbook.md`](Examples/RecipeBox_playbook.md) is an example spec.
+   [`Example_1/RecipeBox_playbook.md`](Example_1/RecipeBox_playbook.md) is an example spec.
 2. Copy `sample_project_playbook.md` next to it as `playbook.md` and replace its placeholders. Change any rule that does not fit your project, for example to allow a package.
 
    | Placeholder | What it is | Example |
@@ -123,7 +123,7 @@ BasicTemplate/
 ├── ViewsAndViewModels/   One folder per screen (Home/)
 ├── Doc/                  Guides
 └── Misc/                 Assets
-Examples/                 Playbooks for example apps built from the template
+Example_1/                Recipe Box: a finished example app and the playbook that builds it
 Config/                   Debug and Release build settings, Info.plist
 Unit Tests/               Swift Testing unit tests
 UI Tests/                 XCTest UI tests
@@ -134,7 +134,7 @@ UI Tests/                 XCTest UI tests
 | Document | What it is for |
 |----------|----------------|
 | [`sample_project_playbook.md`](sample_project_playbook.md) | Starting point for your own playbook: how one AI assistant builds an app from a spec and this template in your project |
-| [`Examples/RecipeBox_playbook.md`](Examples/RecipeBox_playbook.md) | Spec an AI assistant follows to build the example recipe app |
+| [`Example_1/RecipeBox_playbook.md`](Example_1/RecipeBox_playbook.md) | Spec an AI assistant follows to build the example recipe app |
 | [`AI_INTEGRATION_GUIDE.md`](BasicTemplate/Doc/AI_INTEGRATION_GUIDE.md) | Starting point: rules, which guide to read for which task, prompts |
 | [`AI_ARCHITECTURE_AND_STANDARDS.md`](BasicTemplate/Doc/AI_ARCHITECTURE_AND_STANDARDS.md) | Architecture, folder rules, coding style, where new code goes, checklists |
 | [`COORDINATOR_GUIDE.md`](BasicTemplate/Doc/COORDINATOR_GUIDE.md) | How navigation works, adding screens, child coordinators and services, shared data |

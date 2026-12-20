@@ -2,14 +2,14 @@
 
 Build **Recipe Box**, a recipe app with a guided cooking walkthrough, from the iOS template in this repository. It is the template's worked example, so clear code matters more than extra features.
 
-Your app goes in a new folder, `Examples/MyRecipeBox/`. A finished version is already in `Examples/RecipeBox/`, to compare with yours when you are done.
+Your app goes in a new folder, `Example_1/MyRecipeBox/`. A finished version is already in `Example_1/RecipeBox/`, to compare with yours when you are done.
 
 Sections 3 to 7 say what to build. Sections 2 and 8 split the work into chunks that separate AI workers can build, some at the same time, each on the model and effort level named for it.
 
 ## 1. Ground rules
 
 1. Read the repository's `README.md` ("For AI assistants") and `BasicTemplate/Doc/AI_ARCHITECTURE_AND_STANDARDS.md` first. Follow their rules. Read `BasicTemplate/Core/MVVM-C/` and `BasicTemplate/Coordinator/` before designing navigation.
-2. Write only inside `Examples/MyRecipeBox/`. Change nothing else in the repository. Do not read or copy from `Examples/RecipeBox/`, the finished version: build from the template and this playbook.
+2. Write only inside `Example_1/MyRecipeBox/`. Change nothing else in the repository. Do not read or copy from `Example_1/RecipeBox/`, the finished version: build from the template and this playbook.
 3. No third-party packages. No networking. All data is fake and local.
 4. The deployment target stays iOS 17.6, so use no newer API without an availability check.
 5. If this playbook and the template's code disagree, follow the code and say so in your report.
@@ -66,7 +66,7 @@ Chunks in the same wave run at the same time. A wave starts when the previous wa
 ### 2.5 Prompt for a worker
 
 ```text
-You are building chunk <8.x> of Examples/RecipeBox_playbook.md in this repository.
+You are building chunk <8.x> of Example_1/RecipeBox_playbook.md in this repository.
 Read sections 1, 2.4 and 8.1, then your chunk and the sections it lists under "Spec".
 Edit only the files your chunk owns. Your simulator: <iPhone name>. Your derived data path: /tmp/RecipeBox-<chunk>.
 Finish with the report described in 2.4, item 5. Do not report a test as passing unless you ran it.
@@ -74,7 +74,7 @@ Finish with the report described in 2.4, item 5. Do not report a test as passing
 
 ## 3. Set up the project
 
-1. Copy `BasicTemplate.xcodeproj`, `BasicTemplate/` (without `Doc/`), `Config/`, `Unit Tests/`, `UI Tests/` and `LICENSE` into `Examples/MyRecipeBox/`. Skip `xcuserdata/`.
+1. Copy `BasicTemplate.xcodeproj`, `BasicTemplate/` (without `Doc/`), `Config/`, `Unit Tests/`, `UI Tests/` and `LICENSE` into `Example_1/MyRecipeBox/`. Skip `xcuserdata/`.
 2. Rename `BasicTemplate` to `RecipeBox` everywhere: project, targets, scheme, source folder, `@testable import`, file header comments and the logger subsystem fallback. Bundle IDs become `com.example.recipebox`, `.tests` and `.uitests`. The display name is "Recipe Box".
 3. Keep the copyright and `SPDX-License-Identifier` lines on every file copied or adapted from the template.
 4. The project uses file system synchronized groups, so new files in these folders join their target without editing `project.pbxproj`.
@@ -156,7 +156,7 @@ UI test: for each of the three presentation styles, open a recipe, start cooking
 
 ## 8. Work chunks
 
-All paths are under `Examples/MyRecipeBox/`; `App/` means the source folder `Examples/MyRecipeBox/RecipeBox/`. Each chunk writes the unit tests in section 7 for its own code, in its own test file.
+All paths are under `Example_1/MyRecipeBox/`; `App/` means the source folder `Example_1/MyRecipeBox/RecipeBox/`. Each chunk writes the unit tests in section 7 for its own code, in its own test file.
 
 ### 8.1 Shared contracts
 
@@ -178,7 +178,7 @@ Workers rely on these names. Build to them exactly.
 
 - **Model:** Medium, low effort. **Wave:** 1.
 - **Spec:** section 3.
-- **Owns:** everything under `Examples/MyRecipeBox/` (it creates the folder).
+- **Owns:** everything under `Example_1/MyRecipeBox/` (it creates the folder).
 - **Done when:** the renamed app builds and the copied template tests pass; the name search in section 9 finds only `hasSeenWelcome`.
 
 ### 8.3 C2: Data, service and settings
@@ -244,12 +244,12 @@ Workers rely on these names. Build to them exactly.
 1. The app and all tests build and pass on an installed iPhone simulator (`xcrun simctl list devices available`):
 
    ```bash
-   cd Examples/MyRecipeBox
+   cd Example_1/MyRecipeBox
    xcodebuild -project RecipeBox.xcodeproj -scheme RecipeBox -destination 'platform=iOS Simulator,name=<installed iPhone>' test -parallel-testing-enabled NO
    ```
 
-2. Searching `Examples/MyRecipeBox/` for `BasicTemplate`, `basictemplate`, `Basic Template` and `hasSeenWelcome` finds nothing.
-3. `git status` shows changes only under `Examples/MyRecipeBox/`.
-4. `Examples/MyRecipeBox/README.md` explains in under a page how to run the app, how the cooking flow and its three presentation styles work, and where each template pattern appears.
+2. Searching `Example_1/MyRecipeBox/` for `BasicTemplate`, `basictemplate`, `Basic Template` and `hasSeenWelcome` finds nothing.
+3. `git status` shows changes only under `Example_1/MyRecipeBox/`.
+4. `Example_1/MyRecipeBox/README.md` explains in under a page how to run the app, how the cooking flow and its three presentation styles work, and where each template pattern appears.
 
 The orchestrator runs these checks itself, then reviews the code against section 6. In the final report, give the model and effort each chunk ran on and how many retries it needed, then list what you built, what you assumed or changed from this playbook, any place where the template or its guides were unclear or wrong, and the test results. Do not report success for anything you did not run.

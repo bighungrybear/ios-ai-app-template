@@ -17,7 +17,7 @@ struct HomeScreen<ScreenId: ScreenIdentifiable>: ScreenView {
     
     var body: some View {
         // Replace this placeholder with your app's first screen.
-        Text("Template ready. To generate the sample app, see Examples/ in the repository.")
+        Text("Template ready. To generate the sample app, see Example_1/ in the repository.")
             .multilineTextAlignment(.center)
             .foregroundStyle(.secondary)
             .padding()
