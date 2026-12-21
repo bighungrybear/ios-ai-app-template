@@ -76,8 +76,8 @@ Each screen must have its own folder in `ViewsAndViewModels/`:
 ```swift
 @Observable
 final class MyViewModel<ScreenId: ScreenIdentifiable>: ScreenViewModel {
-    // 1. Event enum (must conform to ScreenEvent)
-    enum Event: ScreenEvent {
+    // 1. Event enum (a plain enum; use `enum Event {}` if the screen sends no events)
+    enum Event {
         case navigateToSomewhere
         case dismissed
     }
@@ -131,7 +131,6 @@ struct MyScreen<ScreenId: ScreenIdentifiable>: ScreenView {
 | Protocol | Purpose | Where Used |
 |----------|---------|------------|
 | `ScreenIdentifiable` | Ensures screen IDs are String-backed enums | `AppCoordinator.ScreenId` enum |
-| `ScreenEvent` | Marker protocol for ViewModel events | ViewModel's `Event` enum |
 | `ScreenViewModel` | Defines ViewModel interface | All ViewModels |
 | `ScreenView` | Enables type-safe view creation | All Views |
 

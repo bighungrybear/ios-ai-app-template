@@ -32,7 +32,7 @@ import Combine
 @Observable
 final class {ScreenName}ViewModel<ScreenId: ScreenIdentifiable>: ScreenViewModel {
     // MARK: Type
-    enum Event: ScreenEvent {
+    enum Event {
         case navigateToSomewhere
         case dismissed
     }

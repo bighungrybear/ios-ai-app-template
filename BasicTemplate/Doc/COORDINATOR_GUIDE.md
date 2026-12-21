@@ -202,10 +202,10 @@ BasicTemplate/
 
 #### Events
 - **Location**: Inside ViewModel as nested enum
-- **Pattern**: `Event` enum with `camelCase` cases
+- **Pattern**: `Event` enum with `camelCase` cases. It is a plain enum that conforms to no protocol; a screen without events has `enum Event {}`
 - **Example**: 
   ```swift
-  enum Event: ScreenEvent {
+  enum Event {
       case navigateToSettings
       case save
       case dismissed
@@ -234,25 +234,11 @@ enum ScreenId: String, ScreenIdentifiable {  // ← Must conform to ScreenIdenti
 }
 ```
 
-#### 2. **ScreenEvent Protocol**
-- **Location**: `Core/MVVM-C/ScreenViewModel.swift`
-- **Purpose**: Marker protocol for all ViewModel events
-- **Requirements**: Empty protocol (just a marker)
-- **Usage**: Your ViewModel's `Event` enum must conform to this
-
-```swift
-// In your ViewModel
-enum Event: ScreenEvent {  // ← Must conform to ScreenEvent
-    case navigateToSomewhere
-    case dismissed
-}
-```
-
-#### 3. **ScreenViewModel Protocol**
+#### 2. **ScreenViewModel Protocol**
 - **Location**: `Core/MVVM-C/ScreenViewModel.swift`
 - **Purpose**: Defines the interface all ViewModels must implement
 - **Required Properties**:
-  - `associatedtype EventType: ScreenEvent` - Your Event enum
+  - `associatedtype EventType` - Your `Event` enum, a plain enum with no protocol to conform to (inferred from `eventSubject`, you never write it)
   - `associatedtype ScreenIdType: ScreenIdentifiable` - Your ScreenId enum (inferred from `screenId`, you never write it)
   - `var screenId: ScreenIdType { get }` - The current screen ID
   - `var eventSubject: PassthroughSubject<EventType, Never> { get }` - For emitting events
@@ -265,7 +251,7 @@ enum Event: ScreenEvent {  // ← Must conform to ScreenEvent
 @Observable
 final class MyViewModel<ScreenId: ScreenIdentifiable>: ScreenViewModel {
     // Required: Event type
-    enum Event: ScreenEvent {
+    enum Event {
         case navigateToSomewhere
     }
     
@@ -282,7 +268,7 @@ final class MyViewModel<ScreenId: ScreenIdentifiable>: ScreenViewModel {
 }
 ```
 
-#### 4. **ScreenView Protocol**
+#### 3. **ScreenView Protocol**
 - **Location**: `Core/MVVM-C/ScreenView.swift`
 - **Purpose**: Enables type-safe view creation from protocol-typed ViewModels
 - **Required Properties**:
@@ -374,8 +360,8 @@ import Combine
 final class MyNewViewModel<ScreenId: ScreenIdentifiable>: ScreenViewModel {
     // MARK: Type
     
-    // REQUIRED: Event enum must conform to ScreenEvent protocol
-    enum Event: ScreenEvent {
+    // REQUIRED: Event enum (a plain enum; use `enum Event {}` if the screen sends no events)
+    enum Event {
         case navigateToSomewhere
         case dismissed
         // Add your events here
@@ -425,7 +411,7 @@ final class MyNewViewModel<ScreenId: ScreenIdentifiable>: ScreenViewModel {
 
 **Key Protocol Requirements**:
 - ✅ Must conform to `ScreenViewModel`
-- ✅ Must have `Event` enum conforming to `ScreenEvent`
+- ✅ Must have an `Event` enum (a plain enum, conforming to no protocol)
 - ✅ Must have `screenId: ScreenId` property
 - ✅ Must have `eventSubject: PassthroughSubject<Event, Never>`
 - ✅ Must have `cancellables: Set<AnyCancellable>`
@@ -619,7 +605,7 @@ enum ScreenId: String, ScreenIdentifiable {
 ```swift
 @Observable
 final class ProfileViewModel<ScreenId: ScreenIdentifiable>: ScreenViewModel {
-    enum Event: ScreenEvent {
+    enum Event {
         case navigateToSettings
         case dismissed
     }
@@ -1253,7 +1239,7 @@ final class ProfileViewModel<ScreenId: ScreenIdentifiable>: ScreenViewModel {
 
 **Protocol Requirements:**
 - [ ] ViewModel conforms to `ScreenViewModel` protocol
-- [ ] ViewModel has `Event` enum conforming to `ScreenEvent` protocol
+- [ ] ViewModel has an `Event` enum (a plain enum, conforming to no protocol)
 - [ ] ViewModel has all required properties: `screenId`, `eventSubject`, `cancellables`
 - [ ] View conforms to `ScreenView` protocol
 - [ ] View has `typealias ViewModelType` and required initializer
@@ -1288,7 +1274,6 @@ final class ProfileViewModel<ScreenId: ScreenIdentifiable>: ScreenViewModel {
 | Protocol | Where Used | Purpose | Key Requirements |
 |----------|-----------|---------|------------------|
 | `ScreenIdentifiable` | `AppCoordinator.ScreenId` enum | Ensures screen IDs are String-backed | Must be `Hashable`, `RawRepresentable` with `String` rawValue |
-| `ScreenEvent` | ViewModel's `Event` enum | Marker for all ViewModel events | Empty protocol (just marker) |
 | `ScreenViewModel` | All ViewModels | Defines ViewModel interface | Requires `screenId`, `eventSubject`, `cancellables`, `EventType` |
 | `ScreenView` | All Views | Enables type-safe view creation | Requires `ViewModelType`, `init(viewModel:)` |
 | `ChildCoordinatorProtocol` | Child coordinators | A coordinator that runs a flow for a parent, and is the flow's ViewModel in that parent | Everything `CoordinatorProtocol` and `ScreenViewModel` require |
