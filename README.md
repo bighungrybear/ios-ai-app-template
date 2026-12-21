@@ -1,14 +1,23 @@
 # iOS App Template (Basic)
 
+**Version 1.0**
+
 A SwiftUI foundation for AI coding assistants to build iOS apps on.
 
 Ask an AI assistant to build an iOS app from nothing and it will usually get something running, but the code tends to be sloppy: logic inside views, navigation spread across screens, services created wherever they happen to be needed, and a different pattern on every screen. The first few screens look fine. Then each new feature, screen and fix piles onto the last, and the app turns into spaghetti that is hard to change, hard to test and hard for the next AI session to understand.
 
 I'm sharing this template so the assistant starts from a solid architecture instead. It uses MVVM-C (Model, View, ViewModel, Coordinator): views only display, ViewModels hold the logic, a coordinator owns navigation, and a small built-in dependency container connects them. The structure forces the assistant to write modular code: each screen is its own folder with a View and a ViewModel, each service sits behind a protocol, and pieces reach each other only through events and the container. A feature can then be added, replaced or removed without touching the rest of the app. Written rules and guides tell the assistant where each new piece of code goes, so the twentieth screen is built the same way as the first, and every ViewModel can be tested on its own.
 
-It is called Basic because it holds only what every scalable, testable app needs. It deliberately leaves out a database, networking and other service frameworks, and has no third-party packages, so each app adds only what it uses. The rules say where those additions go: in a service in `Services/`, behind a protocol. The BJJ Drill Sergeant example shows one way, saving its data as JSON files through a `StorageService`.
+This is a template, not a library. You don't add it to your app as a dependency; the app starts as a copy of it, or an assistant copies the pieces it needs, and from then on the code is yours to change.
 
-Use it to start a new app, or as a reference that an AI assistant copies from into an existing project (see [Using it from another project](#using-it-from-another-project)).
+It is called Basic because it holds only what every scalable, testable app needs. It leaves out a database, networking and other service frameworks, and has no third-party packages. Later versions will offer those as optional Swift packages (Swift Package Manager) that an app includes only when it needs them. Until then, an app adds its own as a service in `Services/`, behind a protocol. The BJJ Drill Sergeant example does this to save its data as JSON files.
+
+There are two ways to use it:
+
+- **Start a new app from it:** open it, rename it and build on it (see [Getting started](#getting-started)).
+- **Build from your own project:** give an AI assistant a spec and a playbook, and it copies what your app needs from the template (see [Using it from another project](#using-it-from-another-project)).
+
+Two finished apps built this way are in [Examples](#examples).
 
 ## What's included
 
@@ -21,6 +30,7 @@ Use it to start a new app, or as a reference that an AI assistant copies from in
 - **Logging:** `Logger` on top of OSLog, private by default.
 - **Tests:** Swift Testing unit tests and XCTest UI tests.
 - **Guides for AI assistants:** architecture rules and step-by-step guides in `BasicTemplate/Doc/`, starting from [For AI assistants](#for-ai-assistants) below.
+- **A sample playbook and two example apps:** [`sample_project_playbook.md`](sample_project_playbook.md) to copy into your own project, and the specs, playbooks and finished code of Recipe Box and BJJ Drill Sergeant (see [Examples](#examples)).
 
 ## For AI assistants
 
@@ -79,7 +89,7 @@ To rename the app itself, change the project, target, scheme and source folder n
 
 ## Using it from another project
 
-The template is meant to be a reference, not something you fork. You give an AI coding assistant two files in your own project: a spec that says what to build, and a playbook that says how to build it from this template.
+You don't have to start inside the template. Keep it in its own folder and give an AI coding assistant two files in your own project: a spec that says what to build, and a playbook that says how to build it from this template. This works for a new app and for adding features to an app you already have.
 
 [`sample_project_playbook.md`](sample_project_playbook.md) is the starting point for your playbook: copy it into your project, fill in its placeholders and change what does not fit. It is written for one assistant working in your own project, either on a new app or an existing one. Following it, the assistant reads your project and the template, writes a plan and waits for your approval. It then copies and renames only the pieces your app needs, keeps the license headers, builds step by step with tests, checks the result against the spec and reports.
 
@@ -113,6 +123,17 @@ To use it:
 Keep `plan.md`: it records progress. To add something later, add numbered requirements to the spec and send the same prompt. The assistant adds steps for them to the plan and stops for approval again.
 
 For an app large enough to split among several sub-agents working at once, base your playbook on [`Example_2/playbook.md`](Example_2/playbook.md) instead; it built BJJ Drill Sergeant.
+
+## Examples
+
+Each example has the spec it was built from, the playbook that built it and the finished app. Open the app's `.xcodeproj` and run it on an iPhone simulator.
+
+| Example | What it shows | Spec and playbook | App |
+|---------|---------------|-------------------|-----|
+| **Recipe Box** | A small app: a recipe list, a detail screen, and a cooking flow in a child coordinator that can open as a sheet, a full-screen cover or an overlay. One assistant builds it. | [`Example_1/spec.md`](Example_1/spec.md), [`Example_1/playbook.md`](Example_1/playbook.md) | `Example_1/RecipeBox/` |
+| **BJJ Drill Sergeant** | A larger app: tabs, data saved on the device, a profile, a workout log and a Figma design. Several sub-agents build it at once. | [`Example_2/spec.md`](Example_2/spec.md), [`Example_2/playbook.md`](Example_2/playbook.md) | `Example_2/BJJDrillSergeant/` |
+
+To watch the process yourself, open this repository in an AI assistant and send `Build Example_1/spec.md by following Example_1/playbook.md. Stop for my approval after the plan.` It builds a fresh copy of Recipe Box in `Example_1/MyRecipeBox/` and leaves the finished one alone. [`Example_2/plan.md`](Example_2/plan.md) is the plan the assistant wrote and followed for BJJ Drill Sergeant.
 
 ## Project structure
 
@@ -160,7 +181,89 @@ UI Tests/                 XCTest UI tests
 3. Register any new service it uses in `registerAll()` (`AppRoot/InjectableContainer+Ext.swift`) and in `makePreview()` (`AppRoot/InjectableContainer+Preview.swift`).
 4. Navigate to it from another ViewModel by sending an event that the coordinator handles, for example `navigate(to: .<name>)`.
 
-[`PROTOCOL_AND_INTEGRATION_GUIDE.md`](BasicTemplate/Doc/PROTOCOL_AND_INTEGRATION_GUIDE.md) walks through each step.
+For example, to add a Settings screen that Home opens with a button, after creating `Settings/` by copying `Home/`:
+
+```swift
+// HomeViewModel.swift: the ViewModel says what happened, not where to go.
+enum Event {
+    case openSettings
+}
+
+func settingsTapped() {
+    eventSubject.send(.openSettings)
+}
+
+// HomeScreen.swift: the view only calls its ViewModel.
+Button("Settings") { viewModel.settingsTapped() }
+
+// AppCoordinator.swift: the coordinator decides where to go.
+enum ScreenId: String, ScreenIdentifiable {
+    case home
+    case settings
+    // ...
+}
+
+// in buildView(viewModel:)
+case .settings:
+    SettingsScreen<ScreenId>.from(viewModel: viewModel)
+
+// in createViewModel(for:)
+case .settings:
+    return createSettingsViewModel()
+
+private func createHomeViewModel() -> HomeViewModel<ScreenId> {
+    var viewModel = HomeViewModel<ScreenId>(screenId: .home)
+    subscribeToViewModelEvents(&viewModel) { [weak self] event in
+        switch event {
+        case .openSettings:
+            self?.navigate(to: .settings)
+        }
+    }
+    return viewModel
+}
+
+private func createSettingsViewModel() -> SettingsViewModel<ScreenId> {
+    SettingsViewModel<ScreenId>(screenId: .settings)
+}
+```
+
+Use `presentSheet(to:)` or `presentFullCover(to:)` in place of `navigate(to:)` to show the screen modally. A screen that needs data to open, such as a recipe's detail screen, gets it through its factory method and is shown with `push(_:)`; Recipe Box does this. [`PROTOCOL_AND_INTEGRATION_GUIDE.md`](BasicTemplate/Doc/PROTOCOL_AND_INTEGRATION_GUIDE.md) walks through each step.
+
+## Adding a service
+
+Anything that talks to the outside world (the network, files, a database, the system) is a service: a protocol, a class that implements it, and one registration. ViewModels depend on the protocol, so tests and previews can swap in a fake.
+
+```swift
+// Services/NotesService.swift
+protocol NotesServiceProtocol {
+    func loadNotes() async throws -> [String]
+}
+
+final class NotesServiceImpl: NotesServiceProtocol {
+    func loadNotes() async throws -> [String] {
+        // Read from a file, a database or the network.
+        []
+    }
+}
+
+// AppRoot/InjectableContainer+Ext.swift, in registerAll()
+store(NotesServiceImpl() as NotesServiceProtocol)
+
+// AppRoot/InjectableContainer+Preview.swift, in makePreview()
+container.store(NotesServiceImpl() as NotesServiceProtocol)
+
+// Any ViewModel that needs it
+@ObservationIgnored
+@InjectableProperty private var notesService: NotesServiceProtocol
+```
+
+In tests, register a fake that conforms to the same protocol. [`COORDINATOR_GUIDE.md`](BasicTemplate/Doc/COORDINATOR_GUIDE.md) and [`QUICK_REFERENCE.md`](BasicTemplate/Doc/QUICK_REFERENCE.md) have more service examples.
+
+## Versions
+
+- **1.0** (December 2026): first release. MVVM-C with coordinators and child coordinators, dependency injection, shared data, saved settings, errors and loading state, logging, tests, guides for AI assistants, a sample playbook and two example apps.
+
+Planned: optional Swift packages for a database, networking and other common services.
 
 ## License
 
