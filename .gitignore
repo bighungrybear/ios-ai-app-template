@@ -2,6 +2,14 @@
 xcuserdata/
 .DS_Store
 
+# Build output and test results from command-line builds
+build/
+DerivedData/
+*.xcresult
+
+# AI assistant settings on this machine
+.claude/
+
 # Local secrets (API keys and the like). Keep them out of git.
 Secrets.xcconfig
 
