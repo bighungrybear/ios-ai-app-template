@@ -88,7 +88,7 @@ To use it:
    - any files the app needs, such as images, and where they are.
 
    [`Example_1/spec.md`](Example_1/spec.md) and [`Example_2/spec.md`](Example_2/spec.md) are example specs.
-2. Copy `sample_project_playbook.md` next to it as `playbook.md` and replace its placeholders. Change any rule that does not fit your project, for example to allow a package.
+2. Copy `sample_project_playbook.md` next to it as `playbook.md` and replace its placeholders. Change any rule that does not fit your project, for example to allow a package. [`Example_1/playbook.md`](Example_1/playbook.md) is a filled-in copy.
 
    | Placeholder | What it is | Example |
    |-------------|------------|---------|
@@ -125,7 +125,7 @@ BasicTemplate/
 ├── ViewsAndViewModels/   One folder per screen (Home/)
 ├── Doc/                  Guides
 └── Misc/                 Assets
-Example_1/                Recipe Box: a finished example app and the spec that builds it
+Example_1/                Recipe Box: a finished example app, its spec and the sample playbook filled in
 Example_2/                BJJ Drill Sergeant: a larger example app, its spec and a playbook for any app
 Config/                   Debug and Release build settings, Info.plist
 Unit Tests/               Swift Testing unit tests
@@ -137,7 +137,8 @@ UI Tests/                 XCTest UI tests
 | Document | What it is for |
 |----------|----------------|
 | [`sample_project_playbook.md`](sample_project_playbook.md) | Starting point for your own playbook: how one AI assistant builds an app from a spec and this template in your project |
-| [`Example_1/spec.md`](Example_1/spec.md) | Spec an AI assistant follows to build the example recipe app |
+| [`Example_1/spec.md`](Example_1/spec.md) | Spec of the example recipe app, with numbered requirements |
+| [`Example_1/playbook.md`](Example_1/playbook.md) | `sample_project_playbook.md` filled in to build the recipe app inside this repository |
 | [`Example_2/spec.md`](Example_2/spec.md) | Spec of a larger example app with tabs, saved data and a Figma design |
 | [`Example_2/playbook.md`](Example_2/playbook.md) | Complete playbook that plans and builds any app from a spec with several sub-agents at once; it built BJJ Drill Sergeant |
 | [`AI_INTEGRATION_GUIDE.md`](BasicTemplate/Doc/AI_INTEGRATION_GUIDE.md) | Starting point: rules, which guide to read for which task, prompts |
