@@ -1,6 +1,12 @@
 # iOS App Template (Basic)
 
-A minimal SwiftUI starter for iOS apps. It uses MVVM-C (Model, View, ViewModel, Coordinator), a coordinator for navigation and a small built-in dependency container. It has no third-party packages.
+A SwiftUI foundation for AI coding assistants to build iOS apps on.
+
+Ask an AI assistant to build an iOS app from nothing and it will usually get something running, but the code tends to be sloppy: logic inside views, navigation spread across screens, services created wherever they happen to be needed, and a different pattern on every screen. The first few screens look fine. Then each new feature, screen and fix piles onto the last, and the app turns into spaghetti that is hard to change, hard to test and hard for the next AI session to understand.
+
+I'm sharing this template so the assistant starts from a solid architecture instead. It uses MVVM-C (Model, View, ViewModel, Coordinator): views only display, ViewModels hold the logic, a coordinator owns navigation, and a small built-in dependency container connects them. The structure forces the assistant to write modular code: each screen is its own folder with a View and a ViewModel, each service sits behind a protocol, and pieces reach each other only through events and the container. A feature can then be added, replaced or removed without touching the rest of the app. Written rules and guides tell the assistant where each new piece of code goes, so the twentieth screen is built the same way as the first, and every ViewModel can be tested on its own.
+
+It is called Basic because it holds only what every scalable, testable app needs. It deliberately leaves out a database, networking and other service frameworks, and has no third-party packages, so each app adds only what it uses. The rules say where those additions go: in a service in `Services/`, behind a protocol. The BJJ Drill Sergeant example shows one way, saving its data as JSON files through a `StorageService`.
 
 Use it to start a new app, or as a reference that an AI assistant copies from into an existing project (see [Using it from another project](#using-it-from-another-project)).
 
