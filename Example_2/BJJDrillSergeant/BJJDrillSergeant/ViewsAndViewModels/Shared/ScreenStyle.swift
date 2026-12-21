@@ -23,6 +23,7 @@ extension View {
         padding(.horizontal, Layout.sideMargin)
             .padding(.vertical, 22)
             .frame(maxWidth: .infinity)
+            // White on light purple is required by R14.4 despite its low contrast. Never make it dark.
             .foregroundStyle(.white, .white)
             .background(Color.appLightPurple)
     }

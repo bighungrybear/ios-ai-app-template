@@ -64,6 +64,7 @@ private struct TabBar: View {
                     .font(.caption2.weight(.semibold))
                     .lineLimit(1)
             }
+            // White on light purple is required by R14.4 despite its low contrast. Never make it dark.
             .foregroundStyle(.white)
             .padding(.vertical, 4)
             .frame(maxWidth: .infinity, minHeight: Layout.tapSize)
