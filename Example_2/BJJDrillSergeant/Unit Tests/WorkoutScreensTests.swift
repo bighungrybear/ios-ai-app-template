@@ -3,7 +3,7 @@
 //  BJJDrillSergeant
 //
 //  Copyright 2026 Tai M. Chan
-//  SPDX-License-Identifier: Apache-2.0
+//  SPDX-License-Identifier: MIT
 //
 
 // Home, Workouts, Workout and Exercise: what their view models show and do.

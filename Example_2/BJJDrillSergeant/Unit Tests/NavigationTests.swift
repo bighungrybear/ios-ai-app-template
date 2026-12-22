@@ -3,7 +3,7 @@
 //  BJJDrillSergeant
 //
 //  Copyright 2026 Tai M. Chan
-//  SPDX-License-Identifier: Apache-2.0
+//  SPDX-License-Identifier: MIT
 //
 
 // View models send their events; the tests look at the stacks of the tabs.

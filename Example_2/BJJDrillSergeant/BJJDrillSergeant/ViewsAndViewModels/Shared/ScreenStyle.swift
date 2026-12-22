@@ -3,7 +3,7 @@
 //  BJJDrillSergeant
 //
 //  Copyright 2026 Tai M. Chan
-//  SPDX-License-Identifier: Apache-2.0
+//  SPDX-License-Identifier: MIT
 //
 
 // Styles that screens share: background, purple band, section title and navigation bar.

@@ -3,7 +3,7 @@
 //  RecipeBox
 //
 //  Copyright 2026 Tai M. Chan
-//  SPDX-License-Identifier: Apache-2.0
+//  SPDX-License-Identifier: MIT
 //
 
 // The recipe detail screen: shows one recipe and starts or resumes cooking.

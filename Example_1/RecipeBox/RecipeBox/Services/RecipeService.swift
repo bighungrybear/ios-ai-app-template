@@ -3,7 +3,7 @@
 //  RecipeBox
 //
 //  Copyright 2026 Tai M. Chan
-//  SPDX-License-Identifier: Apache-2.0
+//  SPDX-License-Identifier: MIT
 //
 
 // Where recipes come from. The app has no server, so the recipes are fake and kept in memory.

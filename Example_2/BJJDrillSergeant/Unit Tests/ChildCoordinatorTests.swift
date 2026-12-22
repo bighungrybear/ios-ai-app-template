@@ -3,7 +3,7 @@
 //  BJJDrillSergeant
 //
 //  Copyright 2026 Tai M. Chan
-//  SPDX-License-Identifier: Apache-2.0
+//  SPDX-License-Identifier: MIT
 //
 
 // A parent coordinator that runs a two-screen child flow in a full screen cover,

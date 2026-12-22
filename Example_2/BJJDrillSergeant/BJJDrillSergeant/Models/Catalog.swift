@@ -3,7 +3,7 @@
 //  BJJDrillSergeant
 //
 //  Copyright 2026 Tai M. Chan
-//  SPDX-License-Identifier: Apache-2.0
+//  SPDX-License-Identifier: MIT
 //
 
 // The app's fixed content: 18 exercises in six workouts, two per level.

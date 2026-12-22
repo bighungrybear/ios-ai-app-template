@@ -3,7 +3,7 @@
 //  BasicTemplate
 //
 //  Copyright 2026 Tai M. Chan
-//  SPDX-License-Identifier: Apache-2.0
+//  SPDX-License-Identifier: MIT
 //
 
 // The state of something a screen loads.

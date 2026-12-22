@@ -3,7 +3,7 @@
 //  RecipeBox
 //
 //  Copyright 2026 Tai M. Chan
-//  SPDX-License-Identifier: Apache-2.0
+//  SPDX-License-Identifier: MIT
 //
 
 // AppCoordinator with the real screens: Home to a recipe, and the cooking flow in each

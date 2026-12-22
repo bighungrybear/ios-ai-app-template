@@ -267,6 +267,6 @@ Planned: optional Swift packages for a database, networking and other common ser
 
 ## License
 
-Licensed under the Apache License, Version 2.0. See [`LICENSE`](LICENSE).
+Licensed under the MIT License. See [`LICENSE`](LICENSE).
 
 Copyright 2026 Tai M. Chan

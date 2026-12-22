@@ -40,4 +40,4 @@ On the device, data is saved as JSON files in `Application Support/BJJDrillSerge
 
 ## License
 
-Apache 2.0. See `LICENSE`.
+MIT License. See `LICENSE`.
